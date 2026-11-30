@@ -1,0 +1,393 @@
+{
+  "date": "2026-11-30",
+  "collected_at": "2026-11-30T16:33:34.450610+09:00",
+  "papers": [
+    {
+      "id": "2611.37149",
+      "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+      "authors": [
+        "Binjie Zhang",
+        "Jiahao Tang",
+        "Ling Xing",
+        "Alex Jinpeng Wang",
+        "Mike Zheng Shou"
+      ],
+      "abstract": "Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthinking and wastes tokens; on hard questions, passing unfinished flawed reasoning text across agents accumulates and propagates early visual errors. To overcome both limitations, we propose RELAY (Readout-Driven Early Stopping and Visual Relay), a simple, training-free early-stopping framework for multimodal multi-agent reasoning based on two core designs. First, we introduce Readout-Driven Early Stopping: while the initial agent is reasoning, we periodically read out its tentative answer and stop generation early once the prediction stabilizes with high confidence. Second, we design Context-Reset Visual Relay: when early readouts fail to stabilize with high confidence, we stop the initial agent early and reset the context by discarding its unfinished reasoning text. We then crop task-relevant image regions and pass only the visual information to a verification agent to re-evaluate the question in a clean context. Coupling these two designs saves tokens on easy questions and prevents error propagation on hard ones. Across MMStar, MathVista, and WeMath on Qwen3-VL-8B and 4B, RELAY improves accuracy by 3.1% and 3.4% over LatentMAS, reduces token cost by 24%-39%, and accelerates inference by 1.6x, while generalizing to text-based tasks without performance degradation.",
+      "url": "https://arxiv.org/abs/2611.37149",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8919
+    },
+    {
+      "id": "2611.37474",
+      "title": "JAMS: Optimizing Training-Free Decision Models with Judge-Gated Agentic Middleware Search",
+      "authors": [
+        "Hu Tu",
+        "Zhen Zhao",
+        "Linjian Meng",
+        "Yuqi Fang"
+      ],
+      "abstract": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release of Jev has drawn wide attention to this model class. Training-free methods build such models directly from off-the-shelf language models, so that practitioners can use increasingly capable base models immediately, without collecting data or training. Existing training-free methods, however, only adapt the base model to the decision format through a fixed, hand-designed procedure and leave the procedure itself unoptimized, although this choice alone substantially changes decision quality and cost. We propose Judge-gated Agentic Middleware Search (JAMS), which treats the decision procedure as the object of optimization: a coding agent iteratively proposes and refines candidate procedures, an independent judge admits only candidates that genuinely rely on the model rather than on task-specific rules, and the search retains the candidates with the best quality-efficiency trade-offs. A single procedure discovered on one model transfers unchanged to five open models and six unseen tasks, raising the average score from 51.9% for LLM2Jev to 60.0% while running 5.3 times faster, and attains the highest average score among all evaluated training-free methods on every model.",
+      "url": "https://arxiv.org/abs/2611.37474",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8896
+    },
+    {
+      "id": "2611.37168",
+      "title": "What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement",
+      "authors": [
+        "Zhaoxu Liu",
+        "Yuyuan Feng",
+        "Sihan Huang",
+        "Haocong Niu",
+        "Chaobin Yang",
+        "Yujing Zhang",
+        "Chang Yang",
+        "Wei Chen",
+        "Jiwei Zheng",
+        "Jiao Li",
+        "Zhihong Zhang",
+        "Xiao Huang",
+        "Xin Wang",
+        "Qinggang Zhang",
+        "Yi Chang"
+      ],
+      "abstract": "Recent advances in Large Language Models (LLMs) have enabled AI systems to evolve beyond conventional question answering toward agents capable of performing complex, long-horizon tasks. Along with this development, agent improvement has expanded from temporal output refinement to persistent updates of models, harnesses, and further to the continuous adaptation of environments and learning conditions. Meanwhile, feedback acquisition, utilization, and evolution have become increasingly automated, enabling agents to guide subsequent improvements. However, sustained improvements in agent capabilities do not necessarily translate into enhanced abilities to generate further improvements. Recursive Self-Improvement extends the improvement to the mechanism responsible for producing subsequent improvements. Nevertheless, achieving reliable RSI remains challenging, particularly in identifying appropriate components for evolution and obtaining valid feedback signals to guide evolutionary updates. Inappropriate evolution targets and feedback sources may lead to ineffective modifications, capability degradation, and error accumulation. To systematically analyze these two challenges for reliable RSI, this survey introduces a two-axis taxonomy comprising \\textbf{What Improves} and \\textbf{Who Drives Improve}, characterizing agent evolution from the complementary perspectives of evolution targets and driving mechanisms. Building on this taxonomy, we organize existing studies into seven interrelated milestones, covering output refinement, foundation model training, agent harness evolution, environment synthesis, feedback automation, agent-environment co-evolution, and recursive self-improvement. Furthermore, we systematically review representative benchmarks, practical applications, and promising research opportunities toward reliable RSI.",
+      "url": "https://arxiv.org/abs/2611.37168",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8887
+    },
+    {
+      "id": "2611.36974",
+      "title": "Lightweight Tool Probing: Showing LLM Agents What Their Tools Return",
+      "authors": [
+        "Yuchen Mao",
+        "Zhihao Wen",
+        "Yiwen Zhao",
+        "Sijie Dong",
+        "Yuanyuan Shi",
+        "Yimin Wang",
+        "Pan Wang",
+        "Hang Wang",
+        "Yitong Lin",
+        "Yihao Hu",
+        "Jiang-Ming Yang",
+        "Wei Wu"
+      ],
+      "abstract": "Tool documentation tells an agent how to call a tool, but only calling it shows what it returns. Multi-turn function calling runs on exactly this missing knowledge. Arguments must match the formats a tool expects, and identifiers returned by one call must feed the next. Existing remedies either keep the agent reading, rewriting the documentation into better text about the tool, or keep it paying, rediscovering tool behavior inside every task; and task success alone cannot show whether such guidance helps. We introduce Lightweight Tool Probing (LTP): before any task, a model probes a toolset once in an isolated sandbox and keeps the raw responses it observed in a frozen evidence bank; during a task, it retrieves at most three short response excerpts per step, while identifiers still come from the live environment. LTP needs no gold solutions, no task feedback, and no parameter updates. To locate where the evidence helps, we also introduce execution diagnostics that score how much of a task's requirements an execution covers. On BFCL, LTP lifts DeepSeek-V4-Flash from 41.75% to 49.75% at 1.09 times the tokens of plain tool calling, outperforming all five baselines, the strongest of which need at least twice the tokens. The gain travels to GLM-5.3 and Qwen3.5-397B, and to ACEBench, AppWorld, and WorkBench. It is interpretable. The tasks LTP rescues gain argument-constraint coverage. Even its trajectories are better training data. They beat plain trajectories for all four student models, by up to 10.75 points. Showing an agent what its tools actually return is a cheap complement to telling it how to call them.",
+      "url": "https://arxiv.org/abs/2611.36974",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8884
+    },
+    {
+      "id": "2611.37660",
+      "title": "Spontaneous reasoning reorders language models' gains from chain-of-thought",
+      "authors": [
+        "Dean Ariel",
+        "Eyal Hadad",
+        "Harel Navon",
+        "Tomer Hamuel",
+        "Ran Balicer",
+        "Seffi Cohen"
+      ],
+      "abstract": "Chain-of-thought prompting asks a language model to reason in writing before answering. Its benefit is measured against a direct answer, for which the model is asked for the answer alone. In 16 of 20 published comparisons, nothing stopped the model from writing out its reasoning anyway. Many models do: told to show no working, 29 open-weight models answered at length a third of the time. We compared this requested answer with a forced one, which we began for the model and cut short after a few words. The most accurate of 36 models, a commercial model with reasoning off, gained 2.7 points from chain-of-thought against its requested answers and 16.0 against its forced ones. Measuring gains against the forced answer instead of the requested one reversed which of two models gained more in about one pair in five, shrank the measured advantage of stronger models and reversed the measured effect of five-shot prompting in arithmetic. Flagship models no longer let reasoning be switched off, so their measured gains depend on how the direct answer is built.",
+      "url": "https://arxiv.org/abs/2611.37660",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8879
+    },
+    {
+      "id": "2611.37841",
+      "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
+      "authors": [
+        "Ali Sharifi-Zarchi",
+        "Amir Bahmani"
+      ],
+      "abstract": "The surprising ability of large language models (LLMs) to work directly on the weights of neural networks, known as weight-space programming, may be a genuine capability, or a limited one that is largely explained by their familiarity with widely used architectures. The evidence so far comes from few experiments on such architectures, and how far the ability generalizes to new networks and tasks remains unclear. We introduce the Weight Engineering Benchmark (WEBench), with 210 tasks in 56 families that cover 10 categories of operations for creating, modifying and analyzing networks. We deliberately focused on small networks so that failures cannot be attributed to scale. Each task family is hardened by varying one design factor at a time, to find where its pass rate declines. Every task has at least 3 instances, in many cases on different networks. We evaluated GPT-6-Astra (Astra) once on each instance in an agentic setup, with up to 90 replies and at most 50 runs of a network. Astra passed 1,218 of 1,461 scored instances (83%). It generalized to networks with rare sine or triangle-wave units and to sequences of a million steps, and it passed all 448 instances in which the weights alone determine the answer. Many of its successes can be explained by techniques that a human can follow and check, such as the Chinese remainder theorem, covariances solved from stored statistics, and exact proofs. Its generalization nevertheless has a clear limit. Astra failed in all 10 categories, and 8 of them contain tasks on which it failed the majority of the instances. Almost all of its failures arise where the weights were learned and the answer depends on real data that it cannot see. In the failures that we analyzed, it had acted on a wrong assumption without a check that could expose it. Task statements, weights and records of all attempts are at https://github.com/StanfordBioinformatics/WEBench.",
+      "url": "https://arxiv.org/abs/2611.37841",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "github_url": "https://github.com/StanfordBioinformatics/WEBench.",
+      "score": 0.8874
+    },
+    {
+      "id": "2611.37814",
+      "title": "Rectifying Latent Dynamics inside Looped Transformers",
+      "authors": [
+        "Jizhihui Liu",
+        "Mingyue Guo",
+        "Jinpeng Wang",
+        "Lu Wang",
+        "Yaowei Wang"
+      ],
+      "abstract": "Looped transformers iteratively refine token representations in the hidden space, providing a promising way for latent reasoning. However, the test-time scaling of looped transformers is limited by the overthinking issue: the performance first peaks and then drops with the growth of loop iterations. We analyse the latent dynamics and identify two potential causes for this phenomenon: 1) an excessively large update in the first loop directly leads tokens into the wrong space; 2) the persistent and stochastic late-stage drift pushes the tokens from right to wrong. To address these issues, we propose Rectifying Latent Dynamics (RLD), an explicit regulation approach comprising three components: 1) Recurrent Depth Modulator to inject recurrence depth signal and dynamically control the update magnitude according to token difficulty and loop iteration; 2) Latent Residual Rectifier to capture evolving update directions and rectify distorted traces, making the trace smoother and more coherent; 3) Update Clipping to constrain and slow down excessive latent updates and underscore step-by-step reasoning potential. With fewer than 5M trainable parameters, RLD is easy to deploy and generalizes well to multiple tasks and unseen recurrence depths. We evaluate RLD on both language and vision-language models across 18 benchmarks. Specifically, the vanilla LoopVL model suffers an 80.7% performance degradation on ChartQA when the inference depth is $2\\times$ the default depth, while RLD preserves 95.2% of the vanilla model score at default depth. For looped language models, standard SFT faces a 77.2% drop on GSM8k when the depth exceeds the training depth, while RLD only loses 0.8% of the highest score under this setting.",
+      "url": "https://arxiv.org/abs/2611.37814",
+      "categories": [
+        "cs.CL",
+        "cs.CV"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8861
+    },
+    {
+      "id": "2611.37140",
+      "title": "The Resolution Blind Spot: How Proxy Metrics and LLM-as-a-Judge Mask Forgetting and Reject Pareto-Superior Models in Low-Resource 7B Fine-Tuning",
+      "authors": [
+        "Yuyang Zhang",
+        "Baosong Fan"
+      ],
+      "abstract": "Practitioners adapting 7B-scale language models on consumer 8 GB GPUs routinely iterate through synthetic data generation, 4-bit QLoRA fine-tuning, and pairwise LLM-as-a-Judge evaluation. Through a forensic audit of a 10-checkpoint Chinese CS domain-adaptation pipeline (Qwen2.5-7B-Instruct) and a 24,170-chunk retrieval upgrade (bge-small to bge-large), we uncover a compound Resolution Blind Spot: (1) Open-ended proxies reward textbook style mimicry while masking statistically significant catastrophic forgetting on 1,359 uncontaminated objective CS/AI questions from C-Eval and CMMLU: all six chained r=8, effective-batch-1 adapters lose -2.43 to -3.75 percentage points (pp) vs. base (70.86% to 67.11%-68.43%, exact McNemar p <= 0.039; up to -12.3 pp on Computer Networks) and suffer up to -14.9 pp format-compliance drift. (2) Retraining fresh from base with r=16, effective batch 8, and a grounded LLM verification gate (2,794 verified pairs) completely eliminates forgetting (70.79% vs. base 70.86%, p=1.000; +2.87 pp over the deployed model, p=0.0084) and cuts prediction flips by 57% (230 to 99), yet a 144-item position-swapped LLM judge returns a 61:61 tie (p=1.000), causing rejection of the Pareto-superior model. (3) Exact binomial power analysis explains why: near model parity, position-flip rates climb from 11.8% to 21.5%, inflating the 80%-power MDE of N=144 to 13.1-13.7 pp (realistic +5 pp gains require N=983 prompts). (4) A parallel retrieval audit shows self-prefix testing falsely ranks bge-large -9.7 pp below bge-small, while 934 natural queries yield a null gap (p=0.5195) at 14.7x-15.9x compute cost. We release sft-audit, a lightweight CPU-only four-gate auditing toolkit.",
+      "url": "https://arxiv.org/abs/2611.37140",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8848
+    },
+    {
+      "id": "2611.37751",
+      "title": "RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures",
+      "authors": [
+        "Minjae Choi",
+        "Seung-gyeom Kim",
+        "Sukmin Yun",
+        "Insu Han"
+      ],
+      "abstract": "Extreme low-bit post-training quantization is key to serving large-scale mixture-of-experts (MoE) language models, yet reasoning models quantized to around two bits often collapse on long-horizon reasoning tasks. We show that a major source of this collapse is not a loss of knowledge but a failure to stop reasoning. When a near-2-bit reasoning model emits the end-of-thinking token (\\texttt{</think>}), it almost always completes its answer, and for most methods the accuracy of such responses stays close to full precision; a large share of the remaining errors (up to 47\\% for GPTQ) come from reasoning traces that never close. We trace this termination decision to a small subset of routed experts (approximately 2\\% of all routed experts) that are consistently selected at the end-of-thinking position but are largely overlooked by standard sensitivity metrics. Building on this finding, we propose RTAQ (Reasoning-Termination-Aware Quantization), a weight-only quantization pipeline with three stages: (1) constructing a bank of activation-weighted, DP-optimal scalar codebooks for every expert and bit-width; (2) performing termination-aware bit allocation, which fixes termination experts at higher precision within the bit budget and assigns the remaining bits through knapsack optimization; and (3) applying grid-preserving recalibration, which reassigns codes using GPTQ-style error compensation and rescales expert outputs in under one second per expert. At an average bit-width of 2.0 for routed experts, RTAQ preserves over 94\\textasciitilde 98\\% of the full-precision performance on long-reasoning benchmarks such as AIME. On a single GPU, \\ouralg{} also shrinks routed-expert memory by 6.3$\\times$ and roughly doubles decoding throughput over BF16.",
+      "url": "https://arxiv.org/abs/2611.37751",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8843
+    },
+    {
+      "id": "2611.37071",
+      "title": "DefenseComposer: Knowledge-Guided Defense Stacking Against Indirect Prompt Injection",
+      "authors": [
+        "Jiahe Chen",
+        "Mengdi Li",
+        "Junjie Huang",
+        "Lansheng Han",
+        "Xinfeng Li"
+      ],
+      "abstract": "Production large language model (LLM) agent systems increasingly combine multiple defenses to mitigate indirect prompt injection (IPI). These defenses may inspect untrusted text, restrict tool use, or sanitize tool outputs. However, existing defenses are predominantly designed and evaluated in isolation, leaving their behavior under composition poorly understood. In a defense stack, upstream defenses can alter the context or tools available to downstream checks, so a low attack success rate (ASR) can simply be a side effect of broken normal execution. Constructing reliable defense composition therefore requires identifying why compositional failures occur and how to repair them. In this paper, we present DefenseComposer to measure the effects of defense stacking and identify interactions that disrupt agent tasks. We implement 13 representative defenses and evaluate 66 single- and multi-defense stacks on 26,000+ agent trajectories. Auditing failed execution traces reveals three failure modes due to improperly stacked defenses: cross-defense information loss, incompatible execution order, and over-broad mitigation scopes. We design targeted manual repairs to resolve these conflicts and distill our findings into reusable rules for an automated stack-selection and repair workflow. On stacks containing previously unseen defenses, this knowledge-guided workflow improves task completion by 15.3% over baselines even under IPI attack, with 0.0% ASR. Our work provides empirical findings and actionable knowledge to guide effective defense stacking against IPI in LLM agents.",
+      "url": "https://arxiv.org/abs/2611.37071",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8836
+    },
+    {
+      "id": "2611.36982",
+      "title": "Which World-Model Errors Matter for Training Language Agents?",
+      "authors": [
+        "Yuchen Mao",
+        "Zhihao Wen",
+        "Yiwen Zhao",
+        "Sijie Dong",
+        "Yimin Wang",
+        "Pan Wang",
+        "Hang Wang",
+        "Yitong Lin",
+        "Yihao Hu",
+        "Jiang-Ming Yang",
+        "Wei Wu"
+      ],
+      "abstract": "Language agents can practice in text world models instead of slow real environments, but simulated feedback is often wrong, and checking it by execution gives up the savings. Which errors are worth checking? Not necessarily the likeliest mislabels. Group-relative learners such as GRPO score each attempt against its peers, so errors differ sharply in how much they change the learning signal. In WebShop, executable and simulated feedback prove complementary. After a short executable warm-up, mixing them ends above either alone, while executing 40% fewer groups than executable training. Replay shows that simulator errors are common, nearly always distort advantages, and are mostly false successes. A group's reward structure, more than predictor accuracy, decides which checks change advantages most. These findings yield advantage-change querying, which spends scarce execution on the groups whose advantages a CPU classifier expects to change most. Continuing a world-model-trained policy with a quarter of groups checked, it gains 7.5 points of strict success over random checks. It also outperforms heuristic and error-based checks, improves other learners, and its selections transfer to frozen ALFWorld rollouts. World models should therefore be judged by which errors reach the learner, not by label accuracy alone.",
+      "url": "https://arxiv.org/abs/2611.36982",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8836
+    },
+    {
+      "id": "2611.36917",
+      "title": "Which State Should Prediction Read? A Mechanistic Analysis of State-Prediction Separation",
+      "authors": [
+        "Ryan Kim"
+      ],
+      "abstract": "Each hidden state in a decoder-only Transformer does two jobs: it stores context for later tokens and predicts the next token. To trace each job on its own, we give the two jobs separate towers with separate weights. In attention patterns, we find that state heads record the previous token at each position and prediction heads match against that record. Ablating these state heads, we observe that prediction's retrieval weakens more than its other predictions, and restoring one of them after the context is corrupted recovers part of it. Our probes show that state keeps previous-token information through all its layers, while prediction loses it in its later layers. Restricting prediction's reads and lesioning layers, we find that it depends most on later state layers and distant positions. We therefore design Sequential, in which every prediction layer reads the final state. At equal non-embedding parameters and floating-point operations (FLOPs), we show that Sequential beats the Transformer at all four sizes we compare, up to 327M non-embedding parameters: validation loss is lower by 0.042-0.079 nats/token and zero-shot accuracy is higher. Sequential also leads on out-of-domain text at 92M and 327M and, at 92M, keeps its lead across 32K-token documents. Against State-Prediction Separation (SPS), which spends nearly twice the FLOPs per token, Sequential matches or beats it per token at small sizes and beats it at equal training FLOPs.",
+      "url": "https://arxiv.org/abs/2611.36917",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8834
+    },
+    {
+      "id": "2611.36832",
+      "title": "Token Tells: Prompt Tokens That Copy a Steering Vector Need Its Direction",
+      "authors": [
+        "Aniket Ghosh",
+        "Mohamed Amine Merzouk",
+        "Adam Oberman"
+      ],
+      "abstract": "We introduce token steering, a search for a few prompt tokens (a slot) that make an unmodified language model behave like a modified one, and a route test, which removes the modification's direction from the model and rescores the slot. On gemma-2b-it, Llama-3-8B-Instruct and Yi-6B-Chat, three searched tokens make the model refuse harmless requests, and removing the refusal direction takes all $62$ slots we judged to $0.004$ or less on a harm-grounded judge, while removing a random direction does not. Plain instructions depend on the direction only partly: on Llama-3-8B-Instruct, instructions that state a harm reason keep most of their harm-grounded refusal without it. Slots that imitate a Spanish SAE feature, a Spanish steering vector, function vectors, a French backdoor and an evil persona vector also need their direction, and for all but the persona plain instructions need it too. Refusal moves between models through text alone: slots searched against a steered model's saved replies teach it across model families, and slots pasted unchanged into other models, one of them ten times larger, act through the receiving model's own refusal direction and, where they transfer, give more harm-grounded refusal than a plain instruction to refuse. Given examples of a backdoor firing, the word that independent searches share is a true trigger word for eight of twelve backdoors, and searching against refusal metrics shows what they miscount: a harm-grounded judge reads $0.806$ on declines of material that a slot injects, where hand labels give $0.442$.",
+      "url": "https://arxiv.org/abs/2611.36832",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.883
+    },
+    {
+      "id": "2611.37263",
+      "title": "RoDeL: Role-Decoupled Learning for Context Distillation",
+      "authors": [
+        "Ruiyi Yan",
+        "Zhuoyuan Mao",
+        "Yugo Murawaki",
+        "Yiwen Guo"
+      ],
+      "abstract": "Context distillation converts the token memory of large language models (LLMs), such as a document in the context, into parametric memory stored in model parameters. It involves two roles: a teacher, which has the document in its context and answers synthetic questions about it, and a student, which answers new questions by reading the memory distilled from these answers. The two roles depend on each other, but existing methods train at most one of them, or both through shared parameters. We propose RoDeL (Role-Decoupled Learning), which trains the teacher and the student as two separate adapters on a frozen base model so that the two roles co-evolve. RoDeL has two variants: RoDeL-Seq updates the two adapters sequentially, alternating between the roles, and RoDeL-Sim updates them simultaneously, in the same training step. To train the teacher, we introduce student-relayed Group Relative Policy Optimization (SR-GRPO): each of several answer sets synthesized for a document is written into its own memory adapter and rewarded by how well the student answers after reading it. With Qwen3.5-4B and only 270 training documents, RoDeL-Seq or RoDeL-Sim performs best on each of two in-domain and eight out-of-domain datasets. On average, RoDeL-Seq leads the best baseline by 3.4 points in domain and 3.3 out of domain (relative improvements of 9.8% and 7.4%), and RoDeL-Sim leads it by 9.6 and 3.5 points (27.7% and 7.9%).",
+      "url": "https://arxiv.org/abs/2611.37263",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8819
+    },
+    {
+      "id": "2611.37142",
+      "title": "Towards One-Loop Inference for Looped Language Models",
+      "authors": [
+        "Yifei Zhao",
+        "Ying Tang"
+      ],
+      "abstract": "Looped language models refine predictions through repeated hidden-state updates, but serial loops make inference costly. Can the effect of many loops be recovered with far fewer? We propose a paradigm in which a lightweight predictor uses the first native loop's output to estimate the final state for direct readout or the penultimate state for a final native loop to improve agreement with full-loop outputs. We provide conditions for reconstructing late states and a criterion for when to use the final native loop. On Looped GPT-BERT, keeping only the first and final loops lowers WikiText-2 loss and yields roughly a fivefold GPU forward speedup over the original twelve loops. Across four architectures, at most two native loops bring accuracy within three percentage points of the three-loop baseline in all 12 settings, with a $1.34$--$1.50\\times$ GPU forward speedup on text continuation when the final loop is retained. On a synthetic task for studying chain-of-thought performance, applying Inkling's final loop to a predicted state raises the number of correct answers from 77 to 115 out of 128. These results support using predictors with frozen pretrained looped models to reduce the number of loops with comparable or better performance.",
+      "url": "https://arxiv.org/abs/2611.37142",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8816
+    },
+    {
+      "id": "2611.37442",
+      "title": "MemTab: An Efficient Memory Chunking and Indexing Method Based on Position-Space Combinatorial Optimization",
+      "authors": [
+        "Rui Ding",
+        "Yuren Mao",
+        "Yunjun Gao"
+      ],
+      "abstract": "Long-term memory lets autonomous agents sustain coherent interactions across extended horizons, yet most existing methods cut the stream at a fixed token threshold and then rewrite the chunks into summaries, graphs, or trees. In practice, fixed cuts ignore where topics actually shift in unstructured memory text, and rewriting irreversibly discards original content. To address both, we introduce Memory Tabs, which segments a long memory by semantics, pairs each chunk with a concise retrieval cue, and leaves the source text unmodified. Then, we formulate its construction as a combinatorial optimization problem, and propose MemTab, a 154M dual-pointer network that chunks a memory and builds an index for each chunk without any LLM call. On LoCoMo and LongMemEval-S, MemTab reaches 73.83% and 84.20% QA accuracy and 90.71% and 96.39% Recall@10, outperforming other memory baselines. The MemTab model weights are available on https://github.com/ZJU-LLMs/MemTab.",
+      "url": "https://arxiv.org/abs/2611.37442",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "github_url": "https://github.com/ZJU-LLMs/MemTab.",
+      "score": 0.8815
+    },
+    {
+      "id": "2611.37223",
+      "title": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
+      "authors": [
+        "Binjie Zhang",
+        "Jiahao Tang",
+        "Alex Jinpeng Wang",
+        "Mike Zheng"
+      ],
+      "abstract": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher resolves key visual cues early in the reasoning prefix, whereas fine-grained visual ambiguities trigger repetitive self-checking in the tail until hitting the token limit. Because standard SFT selects and supervises trajectories at the endpoint, filtering by final answers (as in rejection fine-tuning, RFT) discards valid teacher prefixes whenever rollouts fail to finish, while full-trace supervision forces the student to imitate repetitive tail loops. To address both limitations, we propose Prefix Rejection Fine-Tuning (PRFT), a simple and general prefix-supervised SFT framework built on two core designs. First, Prefix Reward probes cached teacher prefix states in a single step to rescue unfinished trajectories whose early deduction already points to the correct answer. Second, Prefix Credit Assignment supervises only the informative reasoning prefix, removes the repetitive tail, and appends a clean stop-and-answer transition. Across student scales, in-domain and out-of-domain scientific VQA splits, and zero-shot external chart and math benchmarks, PRFT improves student natural accuracy over standard RFT by +6.7% on Qwen3.5-4B (68.0% -> 74.7%) and +4.7% on Qwen3.5-9B (70.8% -> 75.5%) while cutting thinking tokens by roughly half (1.97x-2.25x), outperforming existing SFT variants and online reinforcement learning baselines.",
+      "url": "https://arxiv.org/abs/2611.37223",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8815
+    },
+    {
+      "id": "2611.37839",
+      "title": "A Single Pass Captures the Gain of Document Assessment in Retrieval-Augmented Generation",
+      "authors": [
+        "Jungseob Lee",
+        "Sugyeong Eo",
+        "Chanjun Park",
+        "Hyeonseok Moon",
+        "Jaehyung Seo"
+      ],
+      "abstract": "Retrieval-augmented generation gives a large language model (LLM) only a few retrieved documents, so outdated or misleading passages can displace useful evidence. Document assessment scores the candidates before generation, and recent systems spend extra LLM calls on repeated judgments or specialized assessor roles. However, it is unclear how much of this work a system with a fixed retriever and answer generator needs. To answer this question, we compare assessment recipes under a matched protocol that fixes the questions, candidate pools, answer generator, and context budget. Across conflicting, entity-ambiguous, and open-domain question answering with five open-weight LLMs, we find that a single assessment pass, such as one relevance judgment for each document, captures the gain of assessment, whereas repeated judgments, extra roles, and answer voting multiply the calls without a reliable further gain. The gain comes chiefly from which documents enter the context and tends to be largest under tight budgets. For new retrieval settings without answer labels, we propose a score-entropy pilot that recommends which recipe to validate first, and on two held-out benchmarks it recommends the most accurate recipe or one nearly tied with it.",
+      "url": "https://arxiv.org/abs/2611.37839",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8806
+    },
+    {
+      "id": "2611.37610",
+      "title": "AutoAlphaBench: Can an Agent Find Alpha that Survives the Future?",
+      "authors": [
+        "Kangcheng Deng",
+        "Qixuan Yang",
+        "Hui Cai",
+        "Jiacheng Lu",
+        "Xianwei Li",
+        "Rui Sun",
+        "Beidi Luan",
+        "Jing Li",
+        "Zuo Bai"
+      ],
+      "abstract": "Large language model agents can increasingly carry out multi-step research workflows, raising two questions for autonomous research: which problems are worth investigating given a research objective, and how well can agents investigate them? Yet existing evaluations offer limited evidence on how much of an agent's performance reflects its choice of research problem and how much reflects its ability to execute an investigation. We introduce AutoAlphaBench, a benchmark for autonomous research in quantitative factor discovery. In Easy, agents investigate a supplied hypothesis. In Undirected, Directed, and Sequential, agents choose their own hypotheses with different information available at selection. Across 35 batches, nine model configurations, and 3,495 task records, trajectories reveal a striking gap in research allocation: Opus 5.5 repeatedly explores low-yield hypotheses, while Step 5 Preview and DeepSeek V4.1 Flash explore productive research directions more frequently. These findings motivate evaluating how agents allocate investigations across hypotheses alongside how well they execute each investigation.",
+      "url": "https://arxiv.org/abs/2611.37610",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8802
+    },
+    {
+      "id": "2611.37108",
+      "title": "Anytime-Valid Model Evaluation with Selective Queries: Top-K Identification and Target Qualification",
+      "authors": [
+        "Qi Kuang",
+        "Yin Xia"
+      ],
+      "abstract": "Many model evaluations only need to identify the Top-$K$ models or decide whether a target model belongs to that set, rather than recover a complete ranking. Running every model on every test question is costly. We introduce PACE, a sequential evaluation framework covering Top-$K$ identification and target qualification under both full observation and selective querying. PACE tests each candidate hypothesis by projecting past mean estimates onto a convex cone to form a difference between two weighted averages of fresh scores on the same question. This payoff cancels any additive question effect shared by the models and updates an e-process via Follow-the-Regularized-Leader betting to eliminate false candidates. Under selective querying, PACE uses the remaining candidates and current estimates to choose which models answer each new question, skipping models when they are not needed and querying them again if uncertainty returns. Allowing arbitrary dependence between scores on the same question, we prove finite-sample anytime-valid error control and, whenever the relevant mean gap is positive, almost sure termination with finite expected query cost for all four methods. We also quantify the savings from selective querying and from testing a target directly. On six Open LLM Leaderboard benchmarks with pools of 15 models, full-observation PACE uses $41.3\\%$ to $46.5\\%$ fewer questions on average than RankCS for Top-5 identification and $34.6\\%$ to $53.6\\%$ fewer for target qualification. Relative to RankCS with model retirement, selective PACE reduces mean total model queries by $35.5\\%$ to $38.4\\%$ for Top-5 identification and by $45.6\\%$ to $68.4\\%$ for target qualification.",
+      "url": "https://arxiv.org/abs/2611.37108",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-27",
+      "score": 0.8801
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
