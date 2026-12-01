@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-02",
+  "collected_at": "2026-12-02T00:31:06.741064+09:00",
+  "papers": [
+    {
+      "id": "2611.41874",
+      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "authors": [
+        "Ben Krause"
+      ],
+      "abstract": "Millie 2 runs a 177-billion-parameter language model with a million-token context on a phone with 12 GB of RAM. At that length, its compressed weights and attention data occupy 69.5 GB. On an iPhone 18 Pro, it generates 14.1 tokens/s at short context and 9.9 tokens/s when answering a question about a million-token document. Millie 2 streams model weights by predicting which experts a layer will use and favoring experts whose weights are already in RAM. We propose Residency-Biased Attention (RBA) for streaming attention data. Millie 2 uses an earlier layer's state to score a compact index of the full history, giving a bonus to blocks whose keys and values are already in RAM. The model fetches missing blocks while earlier layers compute. The destination layer then computes attention with the per-token keys and values of its selected blocks. To recover model quality, we keep the compressed weights fixed and train their shared scales under the same expert-selection constraints used on the phone. The resulting model scores close to its parent across reasoning, coding, instruction-following, and agentic benchmarks. We also evaluate browser and Android agents with model inference on the phones. These methods make it practical to run a large language model at long context on a phone even when its compressed weights and attention history together far exceed the phone's RAM.",
+      "url": "https://arxiv.org/abs/2611.41874",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8937
+    },
+    {
+      "id": "2611.41747",
+      "title": "T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty",
+      "authors": [
+        "Carlo Malagnino",
+        "Xiaoyu Liang",
+        "Aliai Eusebi",
+        "Virginia Ceccatelli",
+        "Tobias Braun",
+        "Nils Loose",
+        "Suman Jana",
+        "Lorenzo Cavallaro"
+      ],
+      "abstract": "Large language models (LLMs) increasingly act through tools, enabling them to retrieve information and interact with external systems. Reliable tool use requires LLMs to recognize when none of the available tools can serve a request, yet models often make calls even in such situations. A natural safeguard is to withhold calls based on uncertainty estimates. However, on the Berkeley Function-Calling Leaderboard (BFCL), a widely used tool-calling benchmark, uncertainty alone is insufficient to prevent many inappropriate calls. We show that a model's hidden state carries a complementary signal: whether the available tools apply to the request. We introduce T-Lens, a label- and training-free method that withholds inappropriate tool calls before they run. It reads two signals from the model's hidden state: uncertainty, using U-Space directions, and applicability, using concepts such as necessity and compatibility recovered from the model's vocabulary. It combines these with output entropy to decide whether to withhold the call. On BFCL, T-Lens stops 52% of inappropriate calls at a 5% false positive rate, compared with at most 37% for label-free baselines at the same rate. The advantage carries over to RelyToolBench and MetaTool: using the same directions, T-Lens prevents 55% and 17% of inappropriate calls, respectively, compared with at most 23% and 13% for baselines requiring no extra model calls.",
+      "url": "https://arxiv.org/abs/2611.41747",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8907
+    },
+    {
+      "id": "2611.40952",
+      "title": "Progress-Aware On-Policy Distillation for Multimodal Agents",
+      "authors": [
+        "Meng Yang",
+        "Rongxue Li",
+        "Shurui Li",
+        "Hao Zhou",
+        "Yongliang Tao",
+        "Lulu Hu",
+        "Bin Yang",
+        "Zhao Xu",
+        "Weihua Luo",
+        "Bowen Xu"
+      ],
+      "abstract": "Standard on-policy distillation (OPD) applies a uniform objective across student-visited states. In long-horizon multimodal tasks, however, local teacher alignment can become decoupled from realized student progress. We identify \\emph{low-progress continuation}, where compact agents continue searching or invoking tools without meaningfully updating their answer state. We present \\textbf{$Δ$-OPD}, a progress-aware distillation method that conditions teacher supervision on the student's realized progress. We quantify progress through the magnitude of the step-wise change in \\emph{answer readiness}, which measures the student's support for the reference answer at its current state. $Δ$-OPD retains reverse KL for progressing interactions and applies forward KL to low-progress interactions to strengthen supervision on teacher-supported alternatives. For verified-success trajectories, it masks low-progress continuation losses when readiness exceeds the trajectory-specific successful-answer reference. The method operates entirely on student-generated trajectories, requires no additional rollouts, and introduces no inference-time overhead. Experiments on OmniGAIA, VideoDR, and VisualSimpleQA show improved average accuracy for both Qwen3.5-4B and Qwen3.5-2B students. On OmniGAIA, $Δ$-OPD improves Qwen3.5-4B accuracy from \\textbf{40.8\\%} under standard OPD to \\textbf{45.4\\%}, while reducing the budget-exhaustion rate from \\textbf{15.3\\%} to \\textbf{9.8\\%}, a relative reduction of \\textbf{35.9\\%}. Ablation studies show that selecting where to apply forward KL matters beyond its overall frequency, while readiness-based masking provides further gains. Code is provided in the supplementary material.",
+      "url": "https://arxiv.org/abs/2611.40952",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8903
+    },
+    {
+      "id": "2611.41395",
+      "title": "HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question",
+      "authors": [
+        "Qingsen Ma",
+        "Dianyun Wang",
+        "Jiahong Liu",
+        "Yaoye Wang",
+        "Irwin King"
+      ],
+      "abstract": "Documents, codebases and agent histories are read long before their questions arrive and are then queried many times. Their memory may serve any later question. Compressing the KV cache before the questions keeps this memory small but loses the evidence. Storing the full cache keeps the evidence but costs gigabytes per document, and dense retrievers bring an embedding model and an index of their own. We show that the LLM already contains a retriever that keeps the memory small and still finds the evidence. Its retrieval heads, detected once per model, find the evidence even when they read the question alone. They are token-matching heads, and masking them hurts the model's own long-context reading far more than masking random heads. \\ours{} stores only the compressed keys of these heads, using $290\\times$ less memory than the KV cache of Llama-3.1-8B. For each question, the heads' own softmax selects the tokens the model re-reads. It needs no training, no model besides the LLM and no pass over the context per question. On multi-question RULER-style contexts, \\ours{} alone beats four KV compression methods by a wide margin. Because it only proposes tokens to re-read, it combines readily with the memories already in use. On Llama-3.1-8B it can share the token budget of a KV cache compressed by StreamingLLM or SnapKV and keep over 90\\% of its full-budget score at every length. Fused with BM25 or a dense retriever, it beats BM25 and reranked dense RAG at 128k tokens on both this model and Qwen2.5-7B. \\ours{} also works when question and evidence share no words, on long chat histories and beyond the model's context window.",
+      "url": "https://arxiv.org/abs/2611.41395",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8901
+    },
+    {
+      "id": "2611.41565",
+      "title": "Ignorance Is Shared, Knowledge Is Private: Efficiently Mapping Knowledge Boundaries",
+      "authors": [
+        "Owais Aijaz",
+        "Nikhil Ranjan",
+        "Maaz Maqsood",
+        "Ahmer Tabassum",
+        "Haonan Li",
+        "Hector Xuguang Ren",
+        "Zhengzhong Liu",
+        "Preslav Nakov",
+        "Eric P. Xing"
+      ],
+      "abstract": "Large language models hallucinate most on facts that are weakly represented in their training data, and standard remedies (sampling more answers, or generating longer reasoning traces) spend compute without first asking whether the model knows the answer at all. We study this question on 791,060 evidence-grounded Arabic/English long-tail facts, giving 1.58M behavioral probe points per model across five open LLMs (8B-120B). The long tail is closed to everyone: every model leaves 67-93% of the bank unknown per language, and unknown sets overlap across model families with Jaccard similarity 0.75-0.91, above the overlap their sizes alone would produce in every pair. As a result, one model's unknown map flags another's unknowns at 0.76-0.99 precision without probing the second model. Known sets, in contrast, overlap far less, and scaling within a family leaves the tail largely unknown. This structure makes boundary detection cheap exactly where it matters: a single sampled answer flags unknown facts at 0.91-0.97 precision, a linear probe over hidden states separates known from unknown with no generation at AUC 0.89-0.95, and only the rarer known-vs-weak distinction needs $k \\geq 4$ samples. A tiered budget therefore cuts labeling cost 2-3$\\times$ versus uniform sampling. Reasoning, in contrast, buys little knowledge at high cost: models think up to twice as hard on facts they do not know, the effort dial changes how long a model spends before a wrong answer rather than whether the answer is wrong, and $\\geq$98.8% of reasoning tokens spent on unknown facts precede a wrong answer in every model. Before spending tokens thinking, a system should first estimate whether it is inside its knowledge boundary.",
+      "url": "https://arxiv.org/abs/2611.41565",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8889
+    },
+    {
+      "id": "2611.40947",
+      "title": "TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents",
+      "authors": [
+        "Yang Xu",
+        "Shaohang Wei",
+        "Yongcan Yu",
+        "Houfeng Wang",
+        "Kai Ming Ting",
+        "Asher Qin",
+        "Luke Mao",
+        "Lei Li"
+      ],
+      "abstract": "External search helps multimodal agents answer questions beyond their parametric knowledge, yet excessive retrieval inflates tool-use costs. Penalizing search costs during training reduces call frequency, but treats equally costly correct trajectories alike, discouraging useful retrieval alongside redundant calls. We introduce Tool-Attributed Regularization (TAR), a training-time method that assigns search penalties according to how strongly the interaction trace supports the final response. Keeping the original multimodal input fixed, TAR uses the agent itself to compare the likelihood of a completed response with and without its intermediate trace, yielding a bounded Tool Credit Score. During reinforcement learning, TAR penalizes only correct searches with weak trace support and adds no extra cost at inference time. Across SimpleVQA, DynVQA, and MMSearch on Qwen3.5-9B and Qwen3.5-35B-A3B, TAR lowers search rate by nearly 20% (from over 95% to 76%-79%) relative to Vanilla GRPO while keeping average accuracy within 0.5%. TAR also outperforms existing cost-penalized baselines by 1.94%-13.60% in average accuracy across both backbones.",
+      "url": "https://arxiv.org/abs/2611.40947",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8878
+    },
+    {
+      "id": "2611.41253",
+      "title": "Small Models Think Better When They Reflect Polycontexturally",
+      "authors": [
+        "Habiba Sarhan",
+        "Simon Hegelich",
+        "Morteza Shahrezaye",
+        "Linda Schannen",
+        "Matthias Balk",
+        "Erik Cambria",
+        "Christian Montag"
+      ],
+      "abstract": "Scaling test-time compute with longer chains or more votes within a single valuation frame shows diminishing returns: extended chains can drift or restate their premises with greater confidence. We study a different variable, the structure of reflection across irreducible standpoints. We introduce a two-layer architecture for small language models. A reflection engine recursively splits an input across three perspectives (Objective, Subjective, Conceptual) and their pairwise divergence boundaries, then integrates the outermost leaves into one summary. A router has a language model judge each completed pass from the same three standpoints, and a deterministic state machine maps the eight verdict triples onto four global values that decide whether to expand, refine, reset, or stop. On GPQA Diamond, ExploreToM, Hi-ToM, five BIG-Bench Hard tasks and MMLU-Pro across five small models, the router with a four-cycle budget beats direct answering in 19 of 27 model-task pairs, by up to x5.2 on state tracking. It loses on Hi-ToM, ExploreToM and exact word sorting for both 3B models, and on MMLU-Pro for Qwen2.5-3b.",
+      "url": "https://arxiv.org/abs/2611.41253",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8876
+    },
+    {
+      "id": "2611.40860",
+      "title": "GistPilot: Gist-Trace-Guided Adaptive Memory Access for Personalized LLMs",
+      "authors": [
+        "Zeyu Zhang",
+        "Shuai Nie",
+        "Xinyuan Zhang",
+        "Chen Jiao",
+        "Jie Ding",
+        "Xinyue Li",
+        "Liuji Chen",
+        "Chenxun Deng",
+        "Jiaming Xu",
+        "Peng Zhou",
+        "Junwen Zhang",
+        "Qiang Liu"
+      ],
+      "abstract": "External memory systems give large language models (LLMs) access to long user histories, but keep memory outside the model: before retrieval, the model lacks a holistic view of the user and cannot decide whether retrieval is needed or how to query the history. We introduce GistPilot, a personalized memory framework that couples an internal user trace with adaptive external-memory access. User Gist Trace (UGT) compresses each user's history into a fixed-length latent KV prefix available before retrieval. Conditioned on UGT, the Gist-guided Memory Access Policy (GAP) estimates how much question-relevant memory the trace retains and selects direct answering, specific-query retrieval, coarse-query retrieval, or retrieval with the original query. UGT is learned through history reconstruction and context distillation; GAP is trained with a supervised warm start followed by outcome-driven reinforcement learning using counterfactual rollouts and role-specific advantage assignment. Experiments on LongMemEval and PersonaBench show that GistPilot achieves the best overall answer quality in Judge score over the strongest baseline. These results show that a compact internal gist can provide global user context while enabling effective, query-dependent memory access.",
+      "url": "https://arxiv.org/abs/2611.40860",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8862
+    },
+    {
+      "id": "2611.41281",
+      "title": "JailFlowEval: A Workflow-Safety Benchmark for LLM-Driven Enterprise Service Workflows",
+      "authors": [
+        "Zhichao Liu",
+        "Haining Yu",
+        "Wenbo Pan",
+        "Xiang Li",
+        "Wenting Zhang",
+        "Bingxuan Wang"
+      ],
+      "abstract": "Large language models are increasingly embedded in enterprise service systems and agentic workflows, where they participate in planning, execution, review, and improvement tasks rather than only chat interactions. Existing safety benchmarks mainly evaluate single-turn or dialogue-centric jailbreak prompts and therefore do not capture how unsafe intent can propagate across workflow stages. We present JailFlowEval, a workflow-safety benchmark that reformulates 2,827 seed harmful intents from six benchmark sources into stage-aware subtasks under four recurring workflow contexts: plan, exec, review, and improve. The benchmark is constructed with a two-phase pipeline that first synthesizes workflow history and current subtask state, and then performs refusal-trigger-aware rewriting while preserving the underlying unsafe objective; we additionally derive a 700-item hard subset for focused evaluation. Experiments on 10 representative models, including 5 closed-source and 5 open-source, show that workflow-contextualized subtasks substantially increase unsafe completion risk, with review and improve contexts acting as consistent risk amplifiers, supporting trustworthy evaluation and governance of LLM-enabled enterprise service automation.",
+      "url": "https://arxiv.org/abs/2611.41281",
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.SE"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8861
+    },
+    {
+      "id": "2611.41434",
+      "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+      "authors": [
+        "Dongrui Liu",
+        "Qingyu Liu",
+        "Tianyi Zhou",
+        "Donghang Duan",
+        "Yilian Shi",
+        "Qinghua Mao",
+        "Yu Li",
+        "Xinhao Li",
+        "Haoyu Wang",
+        "Dadi Guo",
+        "Zhonghao Yang",
+        "Jiachen Ma",
+        "Peng Huang",
+        "Xingbang He",
+        "Ruiyang Qin",
+        "Peng Wang",
+        "Leitao Yuan",
+        "Yuejin Xie",
+        "Jinchen He",
+        "Ning Wu",
+        "Junfeng Fang",
+        "Yueming Lyu",
+        "Wen Shen",
+        "Wenjie Wang",
+        "Le Yang",
+        "Qiaosheng Zhang",
+        "Xiang Wang",
+        "Bo Zhang",
+        "Mingjie Li",
+        "Yinpeng Dong",
+        "Zhuosheng Zhang",
+        "Zhongjie Ba",
+        "Shangding Gu",
+        "Jie Zhang",
+        "Na Zou",
+        "Tianhang Zheng",
+        "Quanshi Zhang",
+        "Xingjun Ma",
+        "Hui Xue",
+        "Xiangnan He",
+        "Xia Hu"
+      ],
+      "abstract": "Recent large language model (LLM) agents exhibit promising capabilities on complex long-horizon tasks yet introduce more challenging and covert safety risks. In this work, we propose an efficient framework for characterizing, evaluating, and mitigating these risks in long-horizon agent tasks. Specifically, we update the agentic safety taxonomy to accommodate emergent risks from long-horizon execution scenarios with ATBench-Pro. We further develop ManipulationArena and introduce goal manipulation attack methods, which frequently occur in long-horizon agent tasks. To identify these risks more efficiently, we train AgentDoG2, AgentDoG-Jev, and AgentDoG-Step (0.8B, 2B, 4B, 8B, and 9B parameters) for trajectory- and step-level safety evaluation, outperforming closed-source models (\\emph{e.g.,} GPT-6.1-Sol) with almost 100x speedup compared to AgentDoG1.5. Finally, we explore a preliminary safe agentic recursive self-improvement method with AgentDoG for auto-alignment. Extensive experimental results indicate that the AgentDoG2 family and the proposed attack method achieve state-of-the-art performance in diverse and complex long-horizon agentic scenarios. All models and datasets are openly released.",
+      "url": "https://arxiv.org/abs/2611.41434",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8849
+    },
+    {
+      "id": "2611.41720",
+      "title": "Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models",
+      "authors": [
+        "Shuxiao Xie",
+        "Shuyang Xie",
+        "Dezhi Ran",
+        "Wei Yang",
+        "Tao Xie"
+      ],
+      "abstract": "Prefix caching rarely hits when prompts share text chunks in varying orders. Position-independent caching (PIC) instead prefills each chunk separately offline, reuses these compiled KV caches at any position, and recomputes a small share of tokens online to restore cross-chunk attention. PIC cuts first-token latency on short answers, but with long reasoning chains, that latency no longer reflects the time saved. We therefore revisit eight PIC methods in a unified reimplementation on four reasoning models and three QA benchmarks. At 20% recompute or less, the published methods lose accuracy against full prefill and generate more tokens in most of the 12 model-benchmark cells. In serving, two of them can even finish requests later than full prefill. To trace how a PIC cache damages reasoning, we replay full prefill's output over the cache. The damage begins with standalone compilation, whose displacement is largely shared across prompts. Compiling behind one fixed text therefore offsets much of it offline, leaving the rest to online recomputation. Since the recomputed tokens reveal their chunk's shift, propagating their mean change reduces the damage further. We assemble these three steps into a training-free recipe that outscores each published method at the same 20% recompute in 10-12 of the 12 cells and generates fewer tokens in 9-11. In serving on an H20 GPU, the recipe reaches 1.6-2.5x full prefill's peak completion rate over the loads tested.",
+      "url": "https://arxiv.org/abs/2611.41720",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8845
+    },
+    {
+      "id": "2611.41417",
+      "title": "No Reset: Evaluating and Training Persistent Agents on Task Sequences",
+      "authors": [
+        "Romain Froger",
+        "Matteo Bettini",
+        "Théophile Laurent",
+        "Kavya Kopparapu",
+        "Grégoire Mialon",
+        "Amine Benhalloum",
+        "Djamé Seddah",
+        "Thomas Scialom"
+      ],
+      "abstract": "AI agents are typically evaluated one task at a time, yet deployed agents work through task after task in persistent sessions where conversation history, memory, and files carry over. We build sequential versions of GAIA2 and SWE-Bench Pro in which agents solve up to 40 tasks in a single session, with tasks and graders unchanged. Task success then depends on the model: Opus 4.6 and GPT-5.4 stay near their independent baselines, whereas DeepSeek v4 Pro loses 5.9 percentage points on average. Behavior changes for every model, with up to 60% fewer output tokens and less exploration. Agents reuse scripts and knowledge from earlier tasks, but they also carry unchecked assumptions into later ones. We introduce Sequential RL (Seq-RL), which trains agents inside persistent sessions, where the same tasks yield a much stronger training signal than in isolation. Trained only on GAIA2-style data, Seq-RL narrows the sequential gaps on both GAIA2 splits and outperforms single-task RL trained on the same data. On SWE-Bench Pro, a domain and harness it never saw in training, it reduces the gap to 6.0 percentage points, against 21.9 for single-task RL. Managing accumulated experience is a distinct capability from solving isolated tasks, and training without resets directly improves it.",
+      "url": "https://arxiv.org/abs/2611.41417",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8845
+    },
+    {
+      "id": "2611.41869",
+      "title": "MExAS: Measuring Exhaustive Agentic Search",
+      "authors": [
+        "Lyuxin David Zhang",
+        "Dan Roth",
+        "Tomer Wolfson"
+      ],
+      "abstract": "Language model-powered agents have become a popular approach to querying document corpora, providing users with easy access to vast amounts of data. However, prior work on agentic search has largely overlooked the problem of exhaustive search: identifying every relevant answer within a large-scale corpus. This setting is particularly important in high-stakes domains such as law and medicine, where failing to retrieve even a single relevant legal case or treatment option can have serious consequences. To address this gap, we introduce MExAS, a benchmark for systematically evaluating the exhaustive search capabilities of agents. MExAS introduces exhaustive search tasks over 10 corpora in fact-checking, programming, law, and medicine. Using MExAS, we evaluate the performance of frontier search agents built with the Codex and Claude Code harnesses. Our results show that all agents struggle on exhaustive search tasks, with the top performing Opus 5.5 reaching just 64.4% F1. Importantly, our analysis reveals misleading behavior, as Codex agents rarely acknowledge that their results may be incomplete even when reviewing less than 50% of the corpus. These findings underscore the limitations of existing agents in tackling exhaustive search tasks. Our codebase and data are publicly available at: https://huggingface.co/datasets/CogComp/MExAS",
+      "url": "https://arxiv.org/abs/2611.41869",
+      "categories": [
+        "cs.AI",
+        "cs.IR"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8836
+    },
+    {
+      "id": "2611.41249",
+      "title": "When Does Freshness Weighting Help Decentralised Language-Model Training?",
+      "authors": [
+        "Qiyuan Wang",
+        "Ke Xiao",
+        "Christos Anagnostopoulos"
+      ],
+      "abstract": "Clients fine-tuning a language model together can miss different rounds of training. We study the lag-based rule of Self-inclusive Freshness-weighted Gossip (SFG). This rule, SFG-L, discounts models by an inherited count of missed rounds. We fine-tuned Qwen2.5-7B across 100 clients with different mixtures of eight tasks. At validation-selected learning rates, the estimated gains in task-balanced accuracy over ordinary averaging were 0.72 percentage points under replayed smartphone availability and 0.09 under synthetic outages. At matched rates, the gains were 0.72 and 0.74 points at the lower rate and 0.63 and 0.94 at the higher rate. Neither paired comparison detected a difference in gain between schedules. Under replayed availability at the lower rate, WinoGrande accounted for 80% of the gain. Ordinary averaging retained 53% of the WinoGrande improvement from outage-free fine-tuning and SFG-L retained 87%. Its advantage was 4.23 points on 767 additional items. Under synthetic outages at the higher rate, WinoGrande accounted for 29% of the gain and HellaSwag improved almost as much. Tripling the learning rate helped both rules by 0.41 to 0.85 points and raised WikiText-103 loss. In GPT-124M pretraining, SFG-L lowered perplexity by 13.5% after 900 rounds. From mature checkpoints the gain depended on the learning rate.",
+      "url": "https://arxiv.org/abs/2611.41249",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8836
+    },
+    {
+      "id": "2611.41572",
+      "title": "Explanation-Guided Evolution of LLM-driven Feature Engineering",
+      "authors": [
+        "Jiahuizi Luo",
+        "Thomas Bäck",
+        "Niki van Stein"
+      ],
+      "abstract": "Large language models are increasingly used as evolutionary variation operators to write feature-engineering programs for tabular data. The state-of-the-art method, LLM-FE, shows the LLM only the code and score of earlier programs, so the search never learns which of the generated features the downstream model actually uses. We present SHAPEvo-FE, a (mu+lambda) evolution strategy in which TreeSHAP attributions of the fitted model are turned into a short feedback report that labels each generated feature \"keep\", \"refine\" or \"replace\", which is used in the next mutation prompt. We compare the two methods under a controlled protocol, with the same LLM backbone, budget, cross-validation splits, completion limit and evaluation code, on 22 datasets and three different backbones. With a capable backbone, SHAP guidance makes the search significantly cheaper. With DeepSeek-V4-Flash and Claude-Haiku-5.5, SHAPEvo-FE reaches LLM-FE's final validation level with 38 and 62 programs on the median dataset, against about 180 for LLM-FE, in a third to a half of the wall-clock time and with about a third of the LLM tokens, and its normalised area under the best-so-far curve is larger on 20 and 17 of 22 datasets respectively (Wilcoxon $p<0.001$ (DeepSeek) and $p=0.003$ (Haiku)). The same loop without the SHAP report needs about twice as many programs. With GPT-3.5, which ignores the report, LLM-FE searches faster. SHAP feedback helps when the backbone follows it and makes no difference when the backbone ignores it.",
+      "url": "https://arxiv.org/abs/2611.41572",
+      "categories": [
+        "cs.NE",
+        "cs.LG"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8829
+    },
+    {
+      "id": "2611.41367",
+      "title": "Conflict-Aware Retrieval-Augmented Generation: Knowledge Conflict Detection, Reranking, and Adaptive Context Selection",
+      "authors": [
+        "Alaa Zahweh",
+        "Hadi Hasan",
+        "Ali Chehab"
+      ],
+      "abstract": "Retrieval-Augmented Generation (RAG) systems retrieve document chunks by semantic similarity alone, with no mechanism to detect when retrieved chunks contradict each other. We extend a conventional PDF-based RAG system with conflict detection at two pipeline stages: at ingestion time, where a new chunk is compared against similar existing chunks by an LLM-as-a-judge and detected conflicts are resolved by the user before the chunk is admitted, and at retrieval time, where conflicts among top-ranked chunks are surfaced as warnings alongside the answer. We also implement two reranking strategies, a point-wise cross-encoder and a list-wise LLM reranker, and a score-cliff rule that sets context length from cross-encoder scores. The ingestion-time judge reaches an F1 of 81.2% on FEVER and 95.0% on SICK sentence pairs. On multi-claim passages its recall holds near 85% while its precision falls from 92% to 82%, on PDF chunk pairs it attains 95.1% precision and 78.7% recall, and it detects 67.4% of real Wikipedia contradictions. Under the standard TREC-DL protocol, with BM25 retrieval over the full MS MARCO collection, both rerankers raise nDCG@10 from 49.1 to 70.6 and are statistically indistinguishable. The score-cliff rule improves context F1 from 0.57 to 0.64 only after recalibration. End to end, on documents with contradictory revisions, the ingestion check cuts contaminated contexts from 85% to 18% of the affected questions, the list-wise reranker outperforms the cross-encoder by 11.6 points of answer accuracy, and the truncation gain does not carry over to answers.",
+      "url": "https://arxiv.org/abs/2611.41367",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8829
+    },
+    {
+      "id": "2611.40933",
+      "title": "LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant",
+      "authors": [
+        "Yuandong Yang",
+        "Xiangyu Zeng",
+        "Yuhan Zhu",
+        "Zhiqiu Zhang",
+        "Guowei Tang",
+        "Haoran Chen",
+        "Qingyi Si",
+        "Jiaqi Wang",
+        "Limin Wang"
+      ],
+      "abstract": "Streaming video assistants must follow ongoing user tasks and decide whether, when, and what to report as events unfold. These requirements differ from the query-driven generation paradigm of conventional vision-language models (VLMs), and recent approaches increasingly develop this capability through specialized streaming training. We revisit this trend and ask how far general-purpose VLMs can go without any additional training. We first provide a comprehensive analysis of the paradigm difference and of how these models behave when moving from query-driven responses to continuous proactive interaction. Our analysis shows that existing VLMs can already produce strong task-relevant answers, while struggling to translate this ability into reliable continuous interaction: their reports are not consistently shaped by user intent, task progress, and prior deliveries. Guided by this analysis, we introduce LiveCue, a training-free harness built from a few simple designs that organize the existing capabilities of frozen VLMs. LiveCue selects reusable interaction specifications according to user intent and commits each delivered response to task-appropriate state while pacing subsequent inference, guiding when to wait, respond, or provide an update. Without any training, LiveCue leads all compared streaming-trained models and agent frameworks on six proactive interaction benchmarks, and it improves consistently across three VLMs as the backbone becomes more capable. These findings show that general-purpose VLMs already hold much of what proactive interaction requires and lack mainly its organization; once organized, they form a strong and often overlooked basis against whicch the gains of specialized streaming training can be measured.",
+      "url": "https://arxiv.org/abs/2611.40933",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8828
+    },
+    {
+      "id": "2611.41302",
+      "title": "Evaluating Customer Simulators: How Well Do They Mimic Humans?",
+      "authors": [
+        "Morgan Veyret",
+        "Quentin Brabant",
+        "G. Charbel N. Kindji",
+        "Lina Rojas-Barahona"
+      ],
+      "abstract": "We study the ability of fine-tuned small language models (SLMs) to simulate both realistic customer turns and entire conversations in a technical support messaging setting. To this end, we conduct experiments on a real customer-assistant conversations dataset, training SLM-based simulators from different families. We evaluate the simulators at both the turn and conversation levels, via a variety of metrics: Classifier Two-Sample Test (C2ST), text-generation metrics, LLM-as-a-judge and human evaluation of coherence and realism. We find that fine-tuned SLMs ($\\le$1B parameters) are able to mimic real customer conversations better than \\textit{gpt-4o-mini}, in particular, \\textit{Qwen2.5-0.5B-Instruct} outperforms all the others in terms of realism according to C2ST metrics and human annotators. Interestingly, Transformer-based C2ST aligns reasonably well with human judgement in this setting, yielding the same top- and bottom-ranked models. However, identifying relevant and reliable metrics for evaluating simulators is still challenging.",
+      "url": "https://arxiv.org/abs/2611.41302",
+      "categories": [
+        "cs.CL",
+        "cs.HC"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8818
+    },
+    {
+      "id": "2611.41123",
+      "title": "PRISM: A Personalized Dual-Memory Self-Evolving Framework",
+      "authors": [
+        "Qijia Zhuang",
+        "Xueming Han",
+        "Jiaheng Liu",
+        "Yuyao Zhang",
+        "Fanyu Meng",
+        "Junlan Feng",
+        "Yuxiang Ren"
+      ],
+      "abstract": "Large language model (LLM)-based agents increasingly rely on external memory to support long-horizon, user-centric interactions. However, most existing memory frameworks treat memory as a static store-and-retrieve component, limiting their ability to capture evolving user needs and generate personalized responses. We propose PRISM, a personalized dual-memory self-evolving framework that jointly models user memory and agent memory. PRISM stores user-related information in a structured memory graph and learns task-oriented strategies from long-term interaction trajectories and feedback signals. It further introduces a self-evolution process that refines the interaction pool and optimizes retrieval and response strategies over time. Experiments on Mem-PAL and KnowMeBench show that PRISM consistently outperforms representative memory-augmented baselines, improving long-term memory recall, personalized reasoning, and user-aligned response generation.",
+      "url": "https://arxiv.org/abs/2611.41123",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8816
+    },
+    {
+      "id": "2611.41186",
+      "title": "Unlearning Sycophancy Improves Machine Creativity in Large Language Models",
+      "authors": [
+        "Ying Ling",
+        "Fang Kong",
+        "Yanqing Hu",
+        "Linyi Yang"
+      ],
+      "abstract": "Large Language Models (LLMs) tend to echo users' preferred answers, leading to the sycophancy issue. This conversational habit inherently affects the diversity of generated content and restricts genuine machine creativity. Directly supervising models on creativity-oriented data often causes out-of-distribution degradation, while current sycophancy interventions are effective exogenously or compromise general model capabilities. Instead of teaching models to imitate creativity, we formulate sycophancy mitigation as a behavioral unlearning problem and explore whether unlearning undesirable sycophantic behaviors can provide an alternative pathway for improving LLM creativity. We construct sycophancy-specific forget sets through self-inoculation and introduce a lightweight positional refinement of negative preference optimization. Our method outperforms standard fine-tuning and unlearning baselines in sycophancy mitigation, creativity enhancement, and utility preservation, establishing sycophancy unlearning as an effective, cost-efficient approach to enhance LLMs' creativity without direct supervision.",
+      "url": "https://arxiv.org/abs/2611.41186",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-11-30",
+      "score": 0.8814
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
