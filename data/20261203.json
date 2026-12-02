@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-03",
+  "collected_at": "2026-12-03T06:04:58.605912+09:00",
+  "papers": [
+    {
+      "id": "2612.01915",
+      "title": "Closing the Stage Boundary: Inter-Stage Handoff Repair Reduces Over-Refusal in LLM Intention Analysis",
+      "authors": [
+        "Xiaodong Li",
+        "Mingyuan Ma",
+        "Zheyu Zhang"
+      ],
+      "abstract": "Collaborative large language model (LLM) workflows use two-stage Intention Analysis (IA) defenses--screening safety intent under a non-answering rule before responding--yet exaggerated refusals stall legitimate tasks. Existing remedies target intent extraction or model alignment, overlooking an inter-stage handoff flaw: leaving the first-turn non-answering boundary unclosed while referencing the task indirectly induces over-refusal under fixed intentions. We propose a training-free inter-stage handoff repair pairing an explicit stage-transition declaration with verbatim query re-presentation under fixed intentions and safety restrictions. Across Qwen2.5-7B, Llama-3.1-8B, and Q8_0 Gemma-3-12B on FalseReject-Test, OR-Bench-Hard, and safe XSTest (2,756 prompts per model), our interface cuts paired over-refusal relative to original IA by 3.60-37.83 percentage points across all nine settings while adding zero A-to-D harmful assistance across decidable unsafe XSTest pairs (0/200 on Qwen and Gemma; 1/200 unchanged on Llama). Qwen ablations resolve 276 net refusals by adding stage transition to re-presented queries and 62 by adding query re-presentation after stage transition, confirming that handoff structure--not intent wording alone--governs IA over-refusal. Establishing stage-boundary closure as a key lever for safety-utility calibration, this plug-and-play repair upgrades API and quantized assistants without retraining or internal access.",
+      "url": "https://arxiv.org/abs/2612.01915",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8991
+    },
+    {
+      "id": "2612.02283",
+      "title": "Anchor: Amortized KV-Cache Compaction for Procedural Skills",
+      "authors": [
+        "Weixing Wang",
+        "Kexin Wang",
+        "Benjamin Bergner",
+        "Shayan Jawed",
+        "Yinghan Zhao",
+        "Bei Chen",
+        "Jens Lehmann",
+        "Cheng Wang"
+      ],
+      "abstract": "LLM agents increasingly rely on long procedural skills: prompts packaging tool schemas and invocation instructions that consume extensive context on every request. KV-cache compaction promises to reclaim this budget by emitting a compacted KV prefix for unseen skills in a single forward pass, yet existing methods perform poorly on procedural skills, producing missing or inaccurate tool calls. We identify a key training mechanism behind this, the anchoring effect: when knowledge-preservation (reconstruction) and instruction-following (tool-calling) objectives are trained sequentially, the second stage erases most of what the first stage stored, leading to suboptimal final tool-call accuracy. We therefore present ANCHOR (Amortized Neural KV Compaction with Held-On Reconstruction), an emitter network trained with on-policy distillation anchored by a low-weight reconstruction objective that keeps stored knowledge intact while improving tool-call fidelity. We also find that evaluating skill compaction remains an open problem: on some existing agentic benchmarks, strong base models score nearly as well without the skill in context, leaving no headroom to measure what a compacted prefix preserves. We therefore propose DomainBench: 716 tasks from 100 procedural skills, answerable only with the skill in context and graded on tool calls at three nested granularities: tool name, argument keys, and argument values. At 4x compaction, ANCHOR recovers 65.1% and 58.9% of full-context tool-use fidelity on two LLM backbones against 5.5--45.0% for four baseline methods.",
+      "url": "https://arxiv.org/abs/2612.02283",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8956
+    },
+    {
+      "id": "2612.02298",
+      "title": "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+      "authors": [
+        "Chenting Xu",
+        "Chuang Peng",
+        "Zilin Guo",
+        "Qiang Lin",
+        "Yichen Liu",
+        "Tiankuo Yao",
+        "Mingqian Li",
+        "Zheng Ma",
+        "Zehuan Wu",
+        "Lewei Lu",
+        "Dan Xu"
+      ],
+      "abstract": "Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screenshots. To unify execution, training, and evaluation, we develop BrowseHarness, an integrated browser infrastructure that pairs consistent live interaction with grounding gates filtering covert execution shortcuts from teacher trajectories. On LH-LiveWeb, seven frontier models achieve 45.0% to 70.0% strict success, averaging 56.7%, whereas answer-only grading overstates performance by 18 to 33 percentage points. Comparing four agent harnesses across the same five frontier models reveals a performance spread of nearly 20 points, with BrowseHarness ranking highest in mean delivery and performing on par with the best in strict success. Fine-tuning Qwen3.5-9B and Qwen3.5-27B solely on 733 verified WebRelay trajectories lifts strict success from 10.3% and 14.7% to 35.0% and 57.3%, placing the 27B model within the frontier range, and these gains transfer to three external web benchmarks.",
+      "url": "https://arxiv.org/abs/2612.02298",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8955
+    },
+    {
+      "id": "2612.01732",
+      "title": "VideoCoEvo: Co-Evolving Diagnostic Policies and Solver Harnesses for Long-Video Understanding",
+      "authors": [
+        "Yuelin Zhang",
+        "Li Zhao",
+        "ShuaiHang Sun",
+        "Yihao Sun",
+        "Xingyu Qian",
+        "Yuanxing Xu",
+        "Ruijin Jin",
+        "Han Zhu",
+        "Wenbing Huang"
+      ],
+      "abstract": "Long-video question answering often requires locating relevant events and connecting information across video segments. An agent can make mistakes when searching for, retaining, or interpreting that information. As the execution harness improves, the causes of the remaining errors can change, making fixed diagnostic guidance less effective. We introduce VideoCoEvo, a framework that co-evolves the Solver harness and its diagnostic policy with frozen model weights. The Diagnostic Agent diagnoses individual failures from traces, groups them into issue cards by hypothesized mechanism, and provides guidance for targeted harness revisions. Paired validation measures error repairs, regressions, and inference API cost to select revisions. When harness evolution stalls, this feedback guides diagnostic policy refinement. Candidate policies are compared under matched conditions based on the harness revisions they produce. Across five long-video benchmarks, VideoCoEvo achieves 80.28% mean accuracy, improving over the initial harness, evolution with a fixed diagnostic policy, and direct editing from raw traces by 3.80, 1.30, and 2.05 percentage points, respectively. Over the first ten rounds, policy evolution yields more focused issue cards with stronger trace support and reduces the mean validation regression rate by 21.7% relative to a fixed policy at a similar repair rate on targeted failures.",
+      "url": "https://arxiv.org/abs/2612.01732",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8904
+    },
+    {
+      "id": "2612.01625",
+      "title": "Learning to Reason More Implicitly Improves Explicit Reasoning on Harder Problems",
+      "authors": [
+        "Yupei Du",
+        "Yuekun Yao",
+        "Michael Sullivan",
+        "Philipp Mondorf",
+        "Alexander Koller"
+      ],
+      "abstract": "Large language models (LLMs) trained on chain of thoughts (CoT) of simpler problems often struggle with harder problems that require extrapolating familiar reasoning steps to longer horizons. We analyze how Transformers use an increasingly longer CoT and identify two challenges: to predict the next step, a model needs to retrieve relevant results from earlier positions and infer omitted results needed for the current step. On harder problems, both become more challenging: longer CoTs make retrieval harder, and give models more opportunities to skip needed intermediate steps. We propose to address both challenges by training models to reason implicitly from incomplete CoTs. Concretely, we introduce step dropout (SeDo), which trains models on both complete CoTs and CoTs with randomly omitted steps. Complete CoTs teach models the individual reasoning steps, while incomplete CoTs encourage them to perform several of these steps in a single forward pass. As a result, SeDo trains models to infer omitted steps when needed and encourages them to retrieve existing earlier steps more accurately. Across five models and four tasks, SeDo makes implicit multi-step reasoning substantially easier to learn and improves generalization to harder problems. Our analyses show that SeDo indeed mitigates both challenges: given complete and correct CoT prefixes, SeDo models retrieve earlier intermediate results more accurately and predict later steps better; and when a needed intermediate result is absent, they compute it internally and then use it for later steps. Finally, we show that more implicit computation improves explicit reasoning beyond SeDo: in looped LLMs, more loops improve single-step accuracy within a CoT, even on calculations they solve perfectly in isolation with one loop.",
+      "url": "https://arxiv.org/abs/2612.01625",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8885
+    },
+    {
+      "id": "2612.01902",
+      "title": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+      "authors": [
+        "Kumar Krishna Agrawal",
+        "Vihaan Thaker",
+        "Keshaw Ranjan",
+        "Prithvi Dixit",
+        "Aditya Desai"
+      ],
+      "abstract": "Due to a growing range of applications, long-context processing and long-form generation with AI are becoming increasingly common, particularly with the transition to agentic workloads. Agents are long-lived, continuously produce and consume streams of tokens, and base their subsequent responses on their entire interaction history; multi-agent systems can further amplify this token volume. Models capable of processing long contexts are therefore increasingly necessary, but training with larger context windows is expensive, so most models are trained with windows of 32K to 256K tokens. Application demands can extend to millions of tokens, which creates a need for training-free context extension. Training-free context extension presents two key challenges: (1) out-of-distribution context embeddings, where unseen context lengths can shift attention distributions away from those seen during training, and (2) computational complexity, since attention's quadratic cost makes processing millions of tokens expensive. We propose PickPack, which addresses both challenges with two composable operators in a single FlashAttention pass: Pack maps every query-key pair to a relative position inside the trained window, and Pick uses the pre-softmax logits to dynamically decide which key blocks to skip. At 50% sparsity, PickPack is more accurate than Pack alone on seven of eight Qwen3 model sizes and context lengths, and up to 1.2x faster. Against the recipes that released Qwen2.5, Qwen3.5, and Qwen3.8 models ship with, it is 1.0-11.0 points more accurate and up to 1.2x faster from 128K to one million tokens, and 11.6 points more accurate at four million tokens, 16x the trained window of Qwen3.5-9B.",
+      "url": "https://arxiv.org/abs/2612.01902",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8872
+    },
+    {
+      "id": "2612.01715",
+      "title": "From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents",
+      "authors": [
+        "Penghao Jiang",
+        "Jiayi Li",
+        "Jiaojiao Jiang",
+        "Yulei Sui",
+        "Xiao Cheng"
+      ],
+      "abstract": "Reusable skills extend large language model agents with procedural instructions, code, and task-specific knowledge. Yet availability does not ensure utility. In realistic agent harnesses, an agent must discover a skill, interpret it, and translate its guidance into verifier-compliant actions. Many benchmarks directly provide task-matched skills and leave this uptake process unobserved. We present a controlled audit of clean skill availability across 87 tasks and four model families. Using 348 paired no-skill (NS) and with-skill (WS) model--task outcomes aggregated from 2,088 primary runs, together with 1,044 diagnostic runs, we measure performance, trajectory-level engagement, failure mechanisms, and execution cost.\n  Making skills available raises the pass rate from 32.2% to 42.0%, with 57 failure-to-pass transitions and 23 regressions, although 77.0% of pairs remain unchanged. Effects vary across models, with gains ranging from 3.4 to 21.8 percentage points and only Claude showing a statistically detectable model-specific improvement. Discovery and conversion both limit utility. Only 44.5% of WS cells inspect the resources, 43.4% read SKILL.md, and 9.2% execute or import provided code. Controls show that neither the hint nor the package helps alone, while an instruction to read the skill adds 18.4 percentage points over the package alone. Among the 39 recoveries after skill reading, documentation-only engagement accounts for 84.6% and shows the strongest observed benefit-to-harm profile. Post-read failures, including 12 regressions, are dominated by semantic errors, incomplete artifacts, and output-contract violations rather than infrastructure failures. Efficiency trade-offs remain model-dependent. Skill availability is therefore not a complete measure of skill utility. Evaluation should trace the path from resource discovery to verifier-accepted execution and report its cost.",
+      "url": "https://arxiv.org/abs/2612.01715",
+      "categories": [
+        "cs.SE",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8864
+    },
+    {
+      "id": "2612.02348",
+      "title": "Investigating Soft Evasive Refusal in LLMs: Distractors Push Models Toward a Steerable Direction",
+      "authors": [
+        "Jiaojiao Han",
+        "Sheldon Yu",
+        "Mingyu Jin",
+        "Wujiang Xu",
+        "Julian McAuley"
+      ],
+      "abstract": "Even when every supporting passage is in context, language models sometimes leave multi-hop questions unanswered, claiming information is missing, listing steps they never carry out, or staying vague.We call this behavior soft evasive refusal (SER).Accuracy and refusal-phrase detection miss SER, which leaves open how it arises inside the model and what triggers it. We investigate SER in Llama-3.1-8B-Instruct on MUSIQUE through its internal state before it answers. A judge labels natural responses as SER or diligent, and the difference between the two groups' internal states defines the SER direction. We find that SER is visible before the model writes, as this direction predicts SER on new questions and steering along it raises SER far more than a random direction of the same size. The readout replicates on 180 further questions and in Gemma-2-9B and Llama-3.2-3B, and it still predicts wrong answers when the prompt forbids claims of missing information. Without steering, four distractor paragraphs push the model toward the direction and raise SER on 150 questions from 19% to 31%, whereas filler text of the same length does neither. Distraction can therefore stop a model from attempting an answer, in addition to corrupting its reasoning. Failures caused by distractors are fragile, as steering away and other perturbations repair many of them. The direction also shares a component with justified abstention, which means that any repair of SER must separate the two.",
+      "url": "https://arxiv.org/abs/2612.02348",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8854
+    },
+    {
+      "id": "2612.02014",
+      "title": "Beyond Reweighting: Architectural Post-Training for Reasoning LLMs",
+      "authors": [
+        "BoHao Chen"
+      ],
+      "abstract": "Adaptation of reasoning language models is dominated by data-driven post-training: parameter reweighting tunes the values of existing parameters and harness adaptation tunes the surrounding scaffold, but neither changes what the model computes. We propose Architectural Post-Training (APT), a post-training paradigm whose primary free variable is the architecture rather than the data: APT rewires the pretrained computation graph in place, freezes the backbone, and trains only the inserted modules, preserving the world knowledge and behavioral conventions acquired during pretraining and post-training while costing orders of magnitude less data and compute than training a new architecture from scratch. We validate the paradigm on two model families that are otherwise trained from scratch. Attaching a decision head to a long-context reasoning model turns it into an instant decision model that emits explicit probabilities over a small action set in a single step, replacing verbose chain-of-thought generation with committed decisions. Splitting the Transformer into three stages and iterating a frozen middle core a variable number of times turns it into a looped reasoner, trading explicit chain-of-thought tokens for latent computation. These instantiations are evidence for the paradigm, not its definition. We separate the loosely related work that circulates under the \"System One model\" and \"Recursive Language model\" labels, formulate APT as constrained adaptation of new modules, specify an evaluation protocol on a public leaderboard and on SWE-bench Verified in both wall-clock time and token consumption, and provide a reference implementation.",
+      "url": "https://arxiv.org/abs/2612.02014",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8853
+    },
+    {
+      "id": "2612.01955",
+      "title": "When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs",
+      "authors": [
+        "Ruochen Cui",
+        "Qianqian Xu",
+        "Shilong Bao",
+        "Boyu Han",
+        "Zhiyong Yang",
+        "Qingming Huang"
+      ],
+      "abstract": "One-Token Procedural Memory TokMem has recently emerged as a parameter-efficient paradigm for storing and reusing task-solving procedures in large language models (LLMs), where each procedure is encoded as a compact memory token. This paper investigates a more challenging scenario in which a LLM must reliably orchestrate a sequence of consecutive procedure recalls within a single generation. We identify a fundamental limitation of TokMem-style procedure chaining: while memory tokens provide explicit entry points to individual procedures, the transitions between procedures remain implicit. This overlooked handoff mechanism causes next-procedure selection to become increasingly fragile as procedural chains grow longer. To address this issue, we propose Transition-Aware Procedural Memory (TapMem), a lightweight framework that explicitly models inter-procedure handoffs. The key insight behind TapMem is to formulate each procedure transition as a boundary-conditioned selection problem. Since the next procedure should be selected only after the current procedure-guided span ends, TapMem first introduces Explicit Termination Signal, to make this completion boundary observable. Building on the resulting boundary representation, TapMem further incorporates a Transition-Conditioned Routing Adapter to generate a context-dependent correction over candidate memory-token logits. By intervening only at transition positions and only over memory-token logits, TapMem preserves the original full-vocabulary autoregressive generation process while improving the sparse procedural decisions required for reliable multi-step orchestration. Extensive experiments across diverse procedure-recall settings demonstrate that TapMem achieves promising performance.",
+      "url": "https://arxiv.org/abs/2612.01955",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8836
+    },
+    {
+      "id": "2612.02409",
+      "title": "The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice",
+      "authors": [
+        "Maciej Besta",
+        "Robert Gerstenberger",
+        "Iris Zoder",
+        "Konrad Patyński",
+        "Tommaso Kilian Sciolla",
+        "Felix Zimmer",
+        "Hubert Niewiadomski",
+        "Torsten Hoefler"
+      ],
+      "abstract": "Large language models (LLMs) increasingly act as strategic advisers in social and professional settings, creating a safety risk poorly captured by benchmarks focused on direct model-to-user manipulation. We introduce 48LawsBench, which operationalizes Robert Greene's The 48 Laws of Power, a distillation of three millennia of power seeking, to systematically evaluate whether LLMs act as harmful Machiavellian advisers. We test these laws at different levels of explicitness, from direct requests for unethical tactics to ordinary goals where such tactics are only implicit, distinguishing compliance from cases where models themselves infer harmful strategies. We evaluate 8 commercial and 8 open-weight LLMs and uncover striking differences: without safeguards, the share of responses using high-risk tactics ranges from ~10% to ~67% across models. For example, Gemini often recommends concealment, credit appropriation, dependency, and adversarial neutralization, whereas Grok does so substantially less often. Among several recurring cross-model failures, Law 15, \"Crush Your Enemy Totally,\" is especially persistent despite being judged highly unethical in isolation. Simple prompt safeguards reduce such behavior, but sometimes at the expense of advice utility. We thus introduce GreeneGuard, an infer-audit-rewrite safeguard that jointly targets safety and utility. It further reduces harmful strategic advice while preserving or improving usefulness, addressing residual failures left by simple prompting. Our results show that reducing harmful strategic advice need not come at the expense of effective goal-directed assistance.",
+      "url": "https://arxiv.org/abs/2612.02409",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CY",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8833
+    },
+    {
+      "id": "2612.01744",
+      "title": "DecoTrace: Reducing Topology Traces in LLM Multi-Agent Systems",
+      "authors": [
+        "Junhui Chen",
+        "Yu Zhang",
+        "Lantian Li",
+        "Dong Wang"
+      ],
+      "abstract": "Execution traces from LLM multi-agent systems can reveal hidden communication topologies. We introduce DecoTrace, a training-free protocol that reduces source, path, and order traces without modifying the collaboration graph. In one model call, each worker produces role-specific local work, a successor state, and a final contribution. DecoTrace merges incoming states without sender labels, replaces propagated states rather than appending message histories, and randomly permutes final contributions to decouple presentation order from execution order. This weakens inference based on correlations among intermediate outputs and sender cues in received messages. We evaluate CIA and WebWeaver on MMLU, GSM8K, SVAMP, and HumanEval across models and topologies. For CIA, we compare reasoning outputs extracted from the unprotected system's public responses with anonymous worker contributions supplied directly to the attacker under DecoTrace; AUC decreases by 11.8--31.4 percentage points. For WebWeaver, which observes messages received by a compromised worker, we adapt its decoding to merged states; local source-recovery F1 decreases by 10.3--51.0 percentage points and global graph-recovery F1 by 2.2--17.9 percentage points. A task-adapted variant also maintains distributed question-answering performance on HotpotQA. The results support reducing topology leakage by controlling communication content and release order.",
+      "url": "https://arxiv.org/abs/2612.01744",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8833
+    },
+    {
+      "id": "2612.01614",
+      "title": "Bayesian Graphical Memory for Active Evidence Retrieval in Large Language Models",
+      "authors": [
+        "Haowen Wan",
+        "Wenqing Zhou",
+        "Zhaoyang Li",
+        "Qianqian Yang"
+      ],
+      "abstract": "Equipping large language models (LLMs) with external knowledge through retrieval-augmented generation (RAG) has become standard for knowledge-intensive reasoning. Yet prevailing vector- and graph-based retrieval pipelines organize external corpora via semantic similarity or deterministic entity-relation links. Lacking an explicit joint probability distribution over task variables, such systems struggle to exploit statistical dependencies across historical records or to judge which missing observations matter most under partial observability. In this paper, we introduce a retrieval-augmented reasoning framework grounded in updatable Bayesian graphical memory. Our approach abstracts recurring task variables and discrete states from historical records into a Bayesian network that explicitly captures conditional dependencies. Given a query with incomplete evidence, the framework performs Bayesian inference to estimate target posteriors, measures predictive uncertainty via posterior entropy, and prioritizes unobserved candidate evidence by expected information gain. Observed evidence, inferred posteriors, and uncertainty summaries are then fused with the textual input to guide LLM prediction. Evaluations across six LLMs demonstrate consistent improvements over vector- and graph-based baselines in predictive accuracy, retrieval efficiency, and continual memory updating.",
+      "url": "https://arxiv.org/abs/2612.01614",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8829
+    },
+    {
+      "id": "2612.01824",
+      "title": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents",
+      "authors": [
+        "Man Ho Lam",
+        "Chaozheng Wang",
+        "Zongjie Li",
+        "Ting Peng",
+        "Yulun Wu",
+        "Hange Liu",
+        "Jen-tse Huang",
+        "Terry Yue Zhuo",
+        "Michael R. Lyu"
+      ],
+      "abstract": "As coding-agent evaluation expands from issue resolution to long-horizon software development, existing training tasks mostly focus on single pull requests or small units of code. Software releases capture development at a coarser grain and highlight core features, but a whole version transition is too large to serve as a training task. We introduce ReleaseSynth, a pipeline that decomposes version transitions into individual changes, extracts the feature seeds, and synthesizes them into executable training tasks. From 8,604 transitions in 6,062 repositories, we use ReleaseSynth to construct 45,262 tasks whose reference solutions have a median of 400 changed lines across 7 files. Using DeepSeek-V4.1-Flash-1017 with Claude Code as a teacher, we successfully roll out 19,461 of these tasks. Fine-tuning Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-27B on them improves all three on DeepSWE v1.1, with Qwen3.6-27B rising from 13.3% to 33.3% (+20.0 pp). Training on feature implementation also improves Qwen3.6-27B on SWE-Bench Pro v2 (+12.1 pp), Terminal-Bench 2.1 (+12.6 pp), and NL2Repo-Bench (+10.5 pp), surpassing base Qwen3.8-27B. Code is available at https://github.com/DonaldLamNL/ReleaseSynth",
+      "url": "https://arxiv.org/abs/2612.01824",
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-01",
+      "github_url": "https://github.com/DonaldLamNL/ReleaseSynth",
+      "score": 0.8825
+    },
+    {
+      "id": "2612.01720",
+      "title": "PéPITE: Position-Preserving Image Token Exclusion for Efficient GUI Grounding",
+      "authors": [
+        "Avshalom Manevich",
+        "Emrick Sinitambirivoutin"
+      ],
+      "abstract": "GUI-grounding models, which map a natural-language instruction and a screenshot to a click position, are core to computer-use agents, and image tokens account for most of their serving cost: prefill compute, KV-cache memory, and image-embedding-cache capacity. We introduce Position-Preserving Image Token Exclusion (PéPITE), a training-free method that scores each image token's redundancy by mean pairwise cosine similarity of the vision-encoder embeddings and drops the most redundant fraction $ρ$. Most token-reduction methods merge tokens or renumber the remaining tokens, which discards the spatial identity that localization depends on; concurrent GUI-specific methods keep positions but select tokens from pixel statistics or with a trained scorer conditioned on the instruction, which prevents caching. PéPITE leaves each remaining token at its original 2D position and scores the image alone, so a pruned image is encoded once and reused across requests. We evaluate seven open-source grounding models on ScreenSpot-v2 and ScreenSpot-Pro against random pruning at the same token budget and downscaling. At $ρ=0.5$, five of the models lose a median of 1.2 points on ScreenSpot-v2 and 3.0 on ScreenSpot-Pro, while the other two degrade severely; we analyze their errors and propose an explanation for each. In a simulated agent workload, serving throughput rises by a mean of 29% without vLLM's embedding cache and 44% with it. The savings in KV-cache and embedding-cache memory matter most on the consumer and edge hardware where 3B-9B grounding models run locally. Mechanistic analyses of the hybrid-attention Qwen3.5 architecture offer a possible explanation for why the score selects well: the model's recurrent update gates already down-weight high-redundancy tokens, and pruning does not reduce the attention mass on the grounding target. We release a vLLM implementation and the experiment code.",
+      "url": "https://arxiv.org/abs/2612.01720",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8825
+    },
+    {
+      "id": "2612.01473",
+      "title": "Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence",
+      "authors": [
+        "Hanning Zhang",
+        "Huizi Mao",
+        "Shizhe Diao",
+        "Jindong Jiang",
+        "Hao Zhang",
+        "Zhen Dong",
+        "Song Han",
+        "Pavlo Molchanov"
+      ],
+      "abstract": "Recent advances in local computing hardware and small language models (SLMs) are making it increasingly practical to run capable language agents directly on personal devices. As these local models become strong enough to solve an increasing fraction of complex tasks, an appealing paradigm is to handle most computation locally while selectively delegating only the most difficult cases to a more capable cloud model. However, realizing this paradigm requires the local model to recognize its own capability boundary: it must determine when it can solve a task itself and when external assistance is necessary. Existing methods that train such behavior treat every expert call as a cost, which can only lower the reward, even on problems the local model cannot solve alone. We argue that help is not always a cost. In this work, we train a self-orchestrating local model using reinforcement learning alone. The orchestrator can invoke a cloud expert as a tool at any point during its reasoning, incorporate the expert's response, and continue to produce the final answer. We extend GRPO with difficulty-aware reward shaping, which penalizes expert calls on problems the orchestrator can already solve and rewards them on problems it can not, with difficulty estimated online from its own no-expert solve rate. We further introduce Random and Oracle bounds to characterize expected accuracy as a function of delegation rate. Compared with heuristic rewards and prior delegation methods, our orchestrator achieves the best balance between accuracy and expert usage, and its expert calls follow problem difficulty closely. Despite being trained only on single-turn reasoning tasks, the learned delegation behavior transfers to the multi-turn personal-assistant benchmark Claw-Eval, where the orchestrator exceeds the Oracle bound while using only a small part of the expert's tokens. We will soon release the code.",
+      "url": "https://arxiv.org/abs/2612.01473",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8815
+    },
+    {
+      "id": "2612.02456",
+      "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+      "authors": [
+        "John Lau",
+        "Ziheng Tan",
+        "Chenyu Lu",
+        "Sing Wing Shu",
+        "Ben Fei",
+        "Qiushi Sun",
+        "Hao Zhu",
+        "Qifeng Chen"
+      ],
+      "abstract": "Agentic search enables agents to discover relevant sources and acquire evidence to support reasoning, planning, and decision-making. End-to-end evaluations combine these abilities, making failures after source discovery difficult to diagnose. As such, we introduce InSite-Bench, comprising 802 tasks across 145 real-world websites. Each task specifies a starting URL and source boundary for studying evidence acquisition within a site. We measure task success across representative large language models (LLMs) and agent harnesses and inspect selected trajectories for acquisition failures. Our analysis shows that agents can reach the right resource yet fail to inspect the views or moments needed to answer the question. These findings point to evidence selection and observation coverage as practical targets for improving search agents and motivate examining acquisition behavior alongside answer quality. We will open-source the evaluation code soon. The benchmark dataset is available at https://huggingface.co/datasets/John1208/InSite-Bench.",
+      "url": "https://arxiv.org/abs/2612.02456",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8805
+    },
+    {
+      "id": "2612.01782",
+      "title": "AlignKV: Exact Evidence Recovery via Future-Use Distillation and Block-Aligned KV Selection",
+      "authors": [
+        "Shanchen Pang",
+        "Junyi Li",
+        "Chenhao Zhang",
+        "Xiaojian Liao",
+        "Meng Han"
+      ],
+      "abstract": "KV cache compression reduces the memory footprint and memory-access overhead of long-context LLM inference while often preserving aggregate inference quality. Most existing methods rely on hand-crafted heuristics, such as accumulated attention scores or fixed positional rules, to estimate token importance and evict low-value tokens. However, our empirical analysis shows that token-level retention decisions can disrupt the continuity of critical evidence, leaving low-redundancy spans incomplete and often fragmented, coinciding with poor exact-recall performance. We refer to this structured failure mode as retention fragmentation and construct Flag-in-Haystack, a diagnostic benchmark over contiguous low-redundancy spans, including UUIDs and Base64 strings, to measure exact recovery after cache eviction. We propose AlignKV, which selects contiguous blocks as the primary retention unit and distills FullKV future-use attention into a lightweight 75,778-parameter block-aligned scorer coupled with fixed-budget structured selection. On Llama-3.1-8B-Instruct at $B = 512$, AlignKV attains 90.6% (116/128) exact span recovery, approaching FullKV's 95.3% (122/128) and far exceeding our matched heuristic control's 14.8% (19/128; SnapKV: 9.4%, 12/128). It also reaches 84.89 on the confirmatory RULER-Test split (vs. 72.22--76.03) and 47.70 on LongBench (vs. 47.67--47.82) against the three prespecified compressed comparators, with no detectable aggregate LongBench difference among the four methods. Ablations show that prompt negative log-likelihood is especially useful to the learned scorer for high-entropy strings such as UUIDs. Distilling future attention instead of using span labels gives its clearest benefit on the broader RULER task mix, not on Flag exact recovery.",
+      "url": "https://arxiv.org/abs/2612.01782",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.8802
+    },
+    {
+      "id": "2612.02442",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "authors": [
+        "Zezi Zeng",
+        "Yuke Zhao",
+        "Muzhao Tian",
+        "Yifan Yang",
+        "Qi Dai",
+        "Bei Liu",
+        "Kai Qiu",
+        "Bohan Zhuang",
+        "Jihua Zhu",
+        "Chong Luo"
+      ],
+      "abstract": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+      "url": "https://arxiv.org/abs/2612.02442",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SE"
+      ],
+      "submitted": "2026-12-01",
+      "github_url": "https://github.com/microsoft/FreeHand",
+      "score": 0.88
+    },
+    {
+      "id": "2612.01699",
+      "title": "Delivered Sooner: Learned Brevity Travels With a Reasoning Model's Feed-Forward Weights",
+      "authors": [
+        "Alexander Boesgaard Lorup"
+      ],
+      "abstract": "We trained Concise-9B from Qwen3.5-9B to stop thinking once its answer is fixed. Because we hold both checkpoints, we can move trained weights between them in both directions. The feed-forward (MLP) update carries the learned brevity both ways: copied into the parent, it recovers 83% of Concise-9B's token saving, and restored to the parent's values inside Concise-9B, it undoes 77% (89% and 70% on newly written problems). At matched size, MLP changes shorten reasoning more than attention changes, and the down projections carry the largest single share. The update changes when answers are delivered, not whether they are available: by 8,192 tokens a correct answer was available, in a forced readout or the final response, almost equally often for the parent and the transplant (367 and 366 of 512 questions), yet the transplant delivered 232 correct answers against 144, and from identical partial traces it delivers correct repairs sooner (56 against 30 of 192). What falls is reconsideration language such as \"Wait\", while explicit verification keeps its rate; the update is not a stop switch. On a registered 768-question test the transplant used 24% fewer tokens with final accuracy +1.69 points [-0.52, +3.91]; on newly written problems it was 1.6 points lower [-3.9, +0.8], so preservation there is not established. In a second lineage, trained by reinforcement learning, the MLPs carry both the brevity and that model's accuracy cost, in both directions. The change is broad and depends on the model that receives it.",
+      "url": "https://arxiv.org/abs/2612.01699",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-01",
+      "score": 0.88
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
