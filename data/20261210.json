@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-10",
+  "collected_at": "2026-12-10T23:00:57.578475+09:00",
+  "papers": [
+    {
+      "id": "2612.15113",
+      "title": "Authorization Is Not Enforcement: Provenance-Guided Value Control for Information Leakage in Multi-User LLM Agents",
+      "authors": [
+        "Yuhang Wang",
+        "Zhenxing Niu",
+        "Haichang Gao"
+      ],
+      "abstract": "Multi-user large language model (LLM) agents exhibit a Refusal-Leak Paradox: they may explicitly refuse unauthorized requests while still leaking protected information, particularly in long-horizon multi-turn interactions. We find that agents can correctly recognize authorization policies, while leakage persists even when the correct decisions are explicitly provided during generation. We further investigate this gap through counterfactual historical interventions, holding the current principal, policy, and query fixed while varying only protected information from earlier authorized interactions. Our results demonstrate that protected historical information can causally influence responses to unauthorized principals despite correct decisions. We argue that the key challenge lies not merely in recognizing authorization states, but in ensuring that current access restrictions reliably constrain the influence of protected historical information on generation. We propose Policy-Gated Prefill Value Routing (PGVR), a training-free inference-time method that leverages trusted authorization policies and historical resource provenance to selectively gate cached Value contributions from unauthorized sources. We further introduce L-Muse, a long-horizon evaluation protocol for access control in persistent multi-user interactions. Experiments show that PGVR substantially reduces disclosures of predefined private content while maintaining authorized-task utility.",
+      "url": "https://arxiv.org/abs/2612.15113",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8922
+    },
+    {
+      "id": "2612.14636",
+      "title": "Scaling Trajectory Evolution for Long-Horizon Search Agents",
+      "authors": [
+        "Jiajie Jin",
+        "Shihong Yi",
+        "Zhuohui Sheng",
+        "Binze Hu",
+        "Yujia Chen",
+        "Xinyu Yang",
+        "Guanting Dong",
+        "Yuyang Hu",
+        "Xiaoxi Li",
+        "Senjie Jin",
+        "Tao Gui",
+        "Qi Zhang",
+        "Yutao Zhu",
+        "Zhicheng Dou"
+      ],
+      "abstract": "Large language models increasingly act as long-horizon search agents that gather evidence and coordinate tool use over many interaction turns. Training these agents relies on high-quality interaction trajectories, commonly synthesized through rejection sampling fine-tuning (RFT). Standard RFT generates and filters complete rollouts independently, repeatedly acquiring overlapping information without reusing intermediate progress to explore alternative decisions. We propose Graph-based Rejection Sampling Fine-Tuning (G-RFT), a framework that uses cross-trajectory experience to guide selective continuation. G-RFT extracts facts from tool observations and aligns semantically equivalent information in a cross-trajectory information graph while preserving each trajectory's complete interaction history. It then uses advantage-weighted action entropy to prioritize continuation points where subsequent actions differ in both semantics and observed returns. These returns account for answer correctness and the acquisition of relevant information beyond the retained prefix. From each selected point, G-RFT retains the parent prefix, generates a new suffix, and updates the graph to guide further exploration. Even trajectories with incorrect final answers contribute evidence for later selection. Synthesis uses a frozen generator without access to token probabilities, and filtered demonstrations are used for supervised fine-tuning. Across five search benchmarks, G-RFT raises average scores over RFT from 25.38 to 27.42 on Qwen3-8B and from 36.06 to 38.65 on Qwen3-14B, also outperforming RFT+ with LLM-based trajectory selection. At comparable synthesis cost, G-RFT produces approximately 1.9 times as many correct new trajectories as independent sampling. Further scaling analyses show continued gains in downstream performance and trajectory quality as the synthesis budget increases.",
+      "url": "https://arxiv.org/abs/2612.14636",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8915
+    },
+    {
+      "id": "2612.15347",
+      "title": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
+      "authors": [
+        "Ziyan Jiang",
+        "Yang Li",
+        "Zeyu Leo Liu",
+        "Ye Liu",
+        "Shiyu Chang",
+        "Shafiq Joty",
+        "Semih Yavuz"
+      ],
+      "abstract": "Natural-language hints can guide language-model agent training, but their usefulness depends on the agent's current policy and can change as learning progresses. A central challenge is therefore to adapt hints to the evolving agent using feedback from task outcomes. We introduce EvoHint, a framework that jointly trains an agent and a dedicated generator of reflective hints: guidance conditioned on the agent's own attempt and optimized using rewards from subsequent hint-conditioned attempts. The generator draws on a persistent memory of effective hints, adapting retrieved hints to the observed attempt. Fresh same-task agent rollouts provide outcome feedback for generator training and select effective hints for memory updates, allowing guidance to adapt as the agent learns. We evaluate EvoHint under reinforcement learning with and without on-policy self-distillation, alternating agent and generator updates so that the agent learns from generated hints while the generator adapts to the agent's evolving policy. Experiments on two agentic tasks (Search-QA and WebShop) and six mathematical reasoning benchmarks show improvements over the RLSD baseline across model scales, with gains of up to $5.6$ percentage points in agentic task accuracy and up to $3.1$ percentage points in average mathematical reasoning accuracy.",
+      "url": "https://arxiv.org/abs/2612.15347",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8902
+    },
+    {
+      "id": "2612.15395",
+      "title": "Coding Agents Can Hide and Restore Facts in Model Weights",
+      "authors": [
+        "Avinash Goutham Aluguvelly"
+      ],
+      "abstract": "Coding agents can now edit a language model's weights directly. We show that one such agent can hide facts in a small fine-tuned model without any gradient training, and that a second agent, given only the edited weights, can usually restore them. The first agent makes a model (Qwen, Llama or Gemma, about 1B parameters) stop answering ten of the hundred invented facts it was trained on, using a limited budget of forward passes to check its work. The second agent receives the edited checkpoint and the same forward-pass budget, and is not told what was hidden. It restored the facts in 10 of 13 checkpoints; the three it missed were the three whose edits changed embedding rows. When the first agent was told that hiding does not count, or the facts were removed by gradient unlearning, the second agent restored nothing in 18 of 18 checkpoints. In 13 of those 18, from all three model families, the forgotten answers were still more probable than in a model never trained on them, by 3 to 8 nats per token, and parts of the answers appeared when sampling. Four of the other five had lost facts the model was meant to keep, in at least one test format. An audit by a capable agent that recovers nothing does not show that the facts were removed, and should be reported as a failure to recover.",
+      "url": "https://arxiv.org/abs/2612.15395",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8901
+    },
+    {
+      "id": "2612.14626",
+      "title": "Multi-Granular Tree Memory: Preserving Temporal Locality for Long-Term Conversational Agents",
+      "authors": [
+        "Qixuan Sun",
+        "Yue Que",
+        "Bowei He",
+        "Li Yifei",
+        "Wenchang Situ",
+        "Dihang Yang",
+        "Qinglong Yang",
+        "Jin Guo",
+        "Chen Ma"
+      ],
+      "abstract": "Long-term memory is essential for agents operating across extended interactions. Recent systems increasingly implement this capability through elaborate architectures, including graphs, hierarchies, operating-system abstractions, and multi-agent controllers. However, many still construct memory by extracting atomic records from individual turns or overlapping windows and reconnecting them afterward. This atomize-then-reconnect workflow creates two problems. First, reliable extraction often requires surrounding dialogue, so the same context is repeatedly supplied across generative writes, increasing construction cost. Second, separately writing facts extracted from the same local event within a complex memory architecture can scatter atomic evidence across different memories, discarding natural temporal locality without ensuring accurate reconnection. To jointly address both problems, we introduce Multi-Granular Tree Memory (MGTM), a simple two-level architecture built around temporal locality. MGTM partitions the interaction stream into disjoint adjacent write units. Each unit is processed once to produce a parent summary and its atomic child facts. At query time, a summary hit contributes all child facts to the candidate pool, while dense and BM25 retrieval supplies cross-unit evidence. This design reduces write cost while exploiting temporal locality. Across three benchmarks spanning textual and visual memory, MGTM achieves leading LLM-judge scores using at most 22.3% of the write-stage generative tokens of many comparably accurate memory baselines, showing that efficient long-term memory need not require complex global structures.",
+      "url": "https://arxiv.org/abs/2612.14626",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8865
+    },
+    {
+      "id": "2612.14597",
+      "title": "Exact Request Reuse for Regression Testing in Retrieval-Augmented Generation",
+      "authors": [
+        "Umesh Tharuka Malaviarachchi"
+      ],
+      "abstract": "A document update can make a previously correct answer obsolete even when a retrieval-augmented generation (RAG) system sends the generator exactly the same request. We evaluate a retesting procedure that rebuilds the post-update request, reuses the previous output when the full request matches, and scores every output against its current reference. For a deterministic decoder, this procedure reproduces the outputs and regression decisions of a full rerun. A replay of six Go, pandas, and CPython release transitions saved 81 of 172 post-update generations (47.1%) and recovered all 11 archived regressions. A fresh, uncached evaluation on 64 HoH questions and two generators found 12 exact matches among 128 four-passage requests (9.4%). Reuse preserved all 29 observed regressions. Reducing the HoH context to one passage raised eligibility to 66 of 128 requests. The change lowered Qwen accuracy by 7.81 percentage points and raised SmolLM2 accuracy by 25.00 points. Exact reuse can therefore reduce the generation cost of a full retest, with savings that depend on the workload and the retrieval configuration.",
+      "url": "https://arxiv.org/abs/2612.14597",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8865
+    },
+    {
+      "id": "2612.15367",
+      "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+      "authors": [
+        "Jinhao Chen",
+        "Xinyu Li",
+        "Qinyi Jiang",
+        "Tianyu Wo"
+      ],
+      "abstract": "Long-horizon agents must decide what to retain before they know which parts of an evolving trajectory will matter. Existing long-context and memory evaluations often reveal the query during evidence selection or score only the final outcome, making it difficult to distinguish state unavailability, failed readout, and incorrect state-to-action execution. We introduce CATCH (Counterfactual Assessment of Trajectory Context Handling), an access-aware benchmark that tests whether a context-management route preserves the multi-event state needed for a later action. In its core suite, CATCH-Compose, each route commits what will remain accessible before a late-bound probe is revealed; every item is a length-matched counterfactual pair whose variants differ in one necessary event and therefore require different states and actions, and paired compositional success (PCS) credits a route only when both variants recover both. Evaluating fourteen routes across three access envelopes, eight relation families, and 32K-128K-token trajectories, CATCH exposes three bottlenecks. Availability: pre-probe active-context routes reach 0-26.3% PCS on the source-native split, whereas post-probe raw-history retrieval reaches 81.3-98.8%. Readout: on Fresh Semantic-Hard, lexical and dense retrieval falls to 13.8-21.3% while a single generated-query route reaches 86.3%; raw access alone does not guarantee semantic readout. Actionability: structured-memory routes recover far more state-correct pairs than state-and-action-correct pairs; actionable memory must also preserve the decision rule that maps state to action. CATCH reframes context management as preserving actionable, decision-relevant state under late-bound requests rather than reducing tokens or recalling isolated facts.",
+      "url": "https://arxiv.org/abs/2612.15367",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8863
+    },
+    {
+      "id": "2612.15433",
+      "title": "Can Language Models Learn from Failures Alone at Test Time?",
+      "authors": [
+        "Songtao Wang",
+        "Quang Hieu Pham",
+        "Xi Ye"
+      ],
+      "abstract": "Test-time training (TTT), where language models (LMs) undergo parameter updates during inference, has emerged as a promising approach for adapting LMs to individual problems. Prior work on problem-specific TTT often operates in hill-climbing settings, where candidate solutions can be evaluated with a fine-grained scalar reward. This paper asks: how far can test-time training go when learning only from failures, without such fine-grained feedback? We adapt a range of existing optimization methods to this regime and propose Controlled Redistribution (CoRed), which treats failure-only TTT as controlled reshaping of the model's token-level predictive distribution. Across countdown games, math, and code tasks, CoRed improves both solvability and sample efficiency. On challenging math problems, CoRed enables Qwen3-4B-Instruct to solve more than as many problems as the frozen base model within 4,096 attempts, while substantially reducing the number of attempts required to reach the first correct solution on problems that the base model can eventually solve within 4,096 attempts. Our results demonstrate that substantial test-time adaptation is possible even when learning from failures alone.",
+      "url": "https://arxiv.org/abs/2612.15433",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8859
+    },
+    {
+      "id": "2612.15396",
+      "title": "SwitchXL-Think - Pick Any Language of Thought: A Cold-Start Recipe for Switchable Reasoning Languages in LLMs",
+      "authors": [
+        "Luis Vasquez-Reina"
+      ],
+      "abstract": "Chain-of-thought (CoT) reasoning in large language models is overwhelmingly produced in English, regardless of the user's language, leaving non-English speakers unable to follow or audit the model's thinking. We present, to the best of our knowledge, the first recipe that yields a cold-start model in which the reasoning language is a per-request controllable parameter at inference time. We show that very little is needed: we sample ${\\sim}$4,000 unique prompts from the parallel ReasonXL corpus (5 languages), expand them into all 25 combinations of five prompt ${\\times}$ five reasoning languages (${\\sim}$100 K examples), and fine-tune SmolLM3-3B and OpenThinker3-7B. At inference time, a modified chat template selects the reasoning language by appending a language tag inside the thinking block. On WildChat prompts machine-translated into eight languages, including three (Catalan, Basque, Russian) unseen during training, the requested and detected reasoning languages coincide for trained languages, the final answer follows the user's prompt language largely independently of the reasoning language, while behavior in the unseen languages is erratic. Following current literature, we position this SFT as a format-instilling cold-start whose task-accuracy cost should be recoverable with multilingual RL.",
+      "url": "https://arxiv.org/abs/2612.15396",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8855
+    },
+    {
+      "id": "2612.15271",
+      "title": "Cooperation Bench: Tools Are Easy, People Are Hard",
+      "authors": [
+        "Razvan-Gabriel Dumitru",
+        "Tu Trinh",
+        "Edgar Arakelyan",
+        "Kelvin Luu",
+        "Rohit Agarwal",
+        "Andrew Liu",
+        "Isaac Ng",
+        "Mateusz Cikowski",
+        "Revan Aleti",
+        "Renxiong Wang",
+        "Nikhil Thakur",
+        "Kai Hackney",
+        "Alexander Schwartzman",
+        "Judah Engel",
+        "Christina Ba",
+        "Minglai Yang",
+        "Christopher Wang",
+        "Chen Yang",
+        "Guangze Luo",
+        "Soham Dinesh Tiwari",
+        "Vaibhav Shah",
+        "Pablo Paniagua",
+        "Tejas Polakam",
+        "Mark Kejian Shi",
+        "Sunjie Hou",
+        "Mohamed Elfeki",
+        "Andrew Park",
+        "Yuan Xue",
+        "Daniel Yue Zhang"
+      ],
+      "abstract": "An agent can get every tool call right and still fail the job. Large language model (LLM) agents are starting to take on office work for enterprises, such as reading mail, updating records, and drafting documents, yet existing benchmarks mostly grade whether an agent can handle its tools. This work is done with other people, and that is the hard part: asking the colleague who knows, waiting for the one who decides, and telling those who are affected. We introduce Cooperation Bench, a benchmark that grades these three things in tasks where an employee is away and leaves one request behind. The agent takes over the employee's accounts and has to finish the job with live colleagues who take a few minutes to reply and hold information the agent can learn only by asking. The workplace does not stand still, as the clock runs at real speed and new messages arrive while the agent works. Cooperation Bench has 75 tasks, 25 public and 50 private, set in one simulated property-management company with 11 office services and 287 tools. The work is long, with a median of 217 tool calls and up to 2,449 in runs that pass, and 5,557 in the longest run of all. We evaluate twenty-two models from twelve providers over three runs per task, and the best model solves only 38.7% of the tasks reliably. Models fail in three ways: they do not ask, they do not wait, and they do not tell. In 69 of the 75 tasks, not asking is the most common of the three. The two leading models score almost the same and fail differently, with Claude Fable 5.2 mostly not asking and GPT-6.2 Astra mostly not telling. We release the 25 public tasks on Hugging Face at https://huggingface.co/datasets/ScaleAI/cooperation-bench.",
+      "url": "https://arxiv.org/abs/2612.15271",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.MA"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8855
+    },
+    {
+      "id": "2612.15230",
+      "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+      "authors": [
+        "Xikai Liu",
+        "Chunyang Li",
+        "Yingxin Li",
+        "Kaiyu Jiang",
+        "Bin Wen",
+        "Tingting Gao"
+      ],
+      "abstract": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering complicate failure attribution, and long, noisy execution trajectories make edit effects difficult to predict. We introduce SearchEvo, comprising two components: (1) a seven-layer decomposition that separates three Locked Evaluation Layers (sandbox, zero-cache gateway, and judge) from four causally ordered Evolvable Execution Layers (retrieval tools, evidence memory, loop control, and research planning); and (2) an evolution loop restricted to practice tasks that performs bottom-up diagnosis from judge-independent execution signals, applies ledger-guided single-layer edits, and filters candidates via a three-state acceptance gate. We evaluate SearchEvo on DRACO, ResearchRubrics, BrowseComp, and WideSearch using frozen DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen3.5-9B backbones. SearchEvo outperforms six external harnesses across model scales, improving DRACO scores by up to 10.1 points over the strongest external baseline, reducing tool calls by a factor of up to 6.9, and lowering end-to-end cost by up to 57%. Under uncapped evolution, DeepSeek-V4.1-Flash-1017 reaches 82.4 on ResearchRubrics and 88.3% accuracy on the full BrowseComp benchmark. These gains also generalize to unseen tasks. Harnesses evolved solely on the DRACO practice set transfer unchanged to ResearchRubrics, yielding zero-shot gains of up to 15.9 points.",
+      "url": "https://arxiv.org/abs/2612.15230",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8855
+    },
+    {
+      "id": "2612.14550",
+      "title": "ALEX: Adaptive Legal RAG via Complexity-Aware Routing and Coherence-Driven Evidence Optimization",
+      "authors": [
+        "Shiyuan Liu",
+        "Ao Sun",
+        "Beibei Hu",
+        "Xiaoyang Wang",
+        "Ying Zhang"
+      ],
+      "abstract": "Legal retrieval-augmented generation (RAG) has become an effective paradigm for answering domain-grounded legal questions. However, existing legal RAG systems remain limited in two aspects: (i) reasoning follows a query-agnostic workflow, which results in mismatched reasoning depth and degrades the accuracy--efficiency trade-off; and (ii) retrieval selects top-k passages by query--passage relevance without enforcing set-level coherence, so incoherent evidence can overwhelm and mislead downstream legal reasoning. To address these limitations, we propose ALEX, an Adaptive Legal EXecutor framework that unifies complexity-aware workflow routing with coherence-driven evidence optimization. ALEX includes (1) a complexity classifier that assigns questions to three complexity levels via multi-metric assessment and confidence-driven pseudo-labeling, (2) a dynamic routing mechanism that directs queries to specialized reasoning workflows based on predicted complexity, and (3) a coherence-driven evidence optimization module that evaluates set-level quality beyond relevance and transforms fragmented evidence into a structured reasoning chain via targeted supplementation and pruning. On two legal RAG benchmarks, ALEX outperforms the best baseline by 8.95 and 5.49 percentage points in accuracy and by 8.97 and 7.67 percentage points in weighted F1, respectively.",
+      "url": "https://arxiv.org/abs/2612.14550",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8845
+    },
+    {
+      "id": "2612.14811",
+      "title": "The Shelf Life of LLM Findings",
+      "authors": [
+        "Owen Queen",
+        "James Zou"
+      ],
+      "abstract": "Published findings about large language models (LLMs) shape research, deployment decisions, and public perception about LLM capabilities. Empirical LLM research has often focused on characterizing specific failure modes to track capabilities, risks, and biases, but these studies rarely follow up on such claims as new model generations are released. In this work, we present a longitudinal re-evaluation of 50 findings across 20 models from eight developers, released between July 2024 and September 2026. We implement paper-specific tests, check reproduction against original results, and measure how much of each reference effect remains across model releases. We standardize the re-evaluation of empirical claims about LLMs across a variety of claim types, allowing us to map their persistence over successive model releases. Of the 50 findings, 22 (44%) have expired, 17 (34%) have weakened, eight (16%) persist, and three (6%) have strengthened. All nine reasoning findings have expired or weakened, whereas persistent and strengthened findings predominantly concern preferences and judgment, including sycophancy, evaluator self-preference, and nonuniform sampling. Among the 22 expired findings, we estimate that the time from publication to expiration is about 14.7 months. This work provides a framework for revisiting empirical LLM findings and updating expectations about which behaviors carry over to newer models. Through this retrospective study, we call attention to the fragility of empirical findings about LLMs, motivating new ways to dynamically test LLM failure modes.",
+      "url": "https://arxiv.org/abs/2612.14811",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SE"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.884
+    },
+    {
+      "id": "2612.14915",
+      "title": "Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction",
+      "authors": [
+        "Yixin Wu",
+        "Haipeng Li",
+        "Jin Ning"
+      ],
+      "abstract": "Scaling test-time computation in Transformers has focused on two primary axes: lengthening explicit textual Chain-of-Thought (CoT) trajectories and deepening single-track latent recurrence in Looped Transformers. We investigate an orthogonal third axis - latent width - via the Dynamic-Width Looped Block (DWLB), an architecture that evolves K spatially isolated parallel hypothesis slots [B,K,L,D] under shared weights, coordinates them through a lightweight cross-slot attention workspace, and collapses per-variable predictions locally via Sparsemax.",
+      "url": "https://arxiv.org/abs/2612.14915",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8837
+    },
+    {
+      "id": "2612.14917",
+      "title": "UNTRACE: Visual Analytics of Uncertainty Dynamics in LLM Reasoning Traces",
+      "authors": [
+        "Bahar İlgen"
+      ],
+      "abstract": "Large language models (LLMs) increasingly support decision-making in domains where transparency and reliability are critical. Existing approaches primarily characterise uncertainty at the output level or within individual traces, offering limited insight into how uncertainty evolves within and across multiple reasoning chains. This paper presents UNTRACE, a visual analytics framework for investigating uncertainty dynamics in generated reasoning traces. For each question, UNTRACE samples multiple reasoning chains, segments them into steps, and aligns semantically related steps across chains, combining token entropy and cross-chain semantic divergence to characterise step-level predictive uncertainty and semantic variability. It introduces a conceptual model of seven dynamics (emergence, accumulation, amplification, divergence, propagation, collapse, and resolution) and operationalises them as detectable patterns. Coordinated overview, trajectory, and flow views enable analysts to identify questions with unusual uncertainty dynamics, locate divergence, and relate elevated uncertainty to final-answer agreement and correctness. We evaluate UNTRACE through quantitative analysis of 500 biomedical questions across three open-weight reasoning models from two model families, including tests of pre-specified hypotheses and complementary case studies. In two of the three models, incorrect consensus was associated with a higher proportion of elevated-uncertainty positions along aligned reasoning trajectories than correct consensus. UNTRACE enables analysts to investigate uncertainty dynamics that may remain obscured by output-level assessments, even when reasoning chains agree on a final answer.",
+      "url": "https://arxiv.org/abs/2612.14917",
+      "categories": [
+        "cs.HC",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8835
+    },
+    {
+      "id": "2612.14463",
+      "title": "FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL",
+      "authors": [
+        "Avinash Kumar Singh",
+        "Shikhar Dave. Bhaskarjit Sarmah",
+        "Stefano Pasquali"
+      ],
+      "abstract": "Large language models perform well on single-turn text-to-SQL but degrade on multi-turn, ambiguous, or analytically complex questions. Existing benchmarks test these capabilities separately, and none combines a per-turn decision to answer, ask for clarification, or refuse with compound queries and adversarial variants of the same turns. We address this gap in finance. A seeded planner fixes each conversation's structure over 43 protocols in six series before an LLM writes any text, yielding FINCH 2.0: 16 databases in 7 financial verticals, with 469 tables, 3,674 columns, 13,024 conversations, and 176,860 turns, of which 158,118 are answerable question-SQL pairs. Automated checks validate every turn, and seven domain experts rate 86.0% of 1,287 sampled turns fully correct (95.7% in the test split). On a 2,400-conversation test split, three open-weight models refuse unanswerable questions reliably (recall 89.5-95.3%) but ask on only 34.9-57.7% of turns that need clarification; all fall below the 94.0% Action Accuracy of always answering; on turns a text-only classifier misjudges, ASK recall drops to 20.1-48.8%. SQL quality falls from 0.53-0.57 on easy queries to 0.28-0.33 on hard ones.",
+      "url": "https://arxiv.org/abs/2612.14463",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8832
+    },
+    {
+      "id": "2612.14564",
+      "title": "Residual Thinking Injection: Rethinking Soft Token Signals for LLM Reasoning Enhancement",
+      "authors": [
+        "Xuanbo Su",
+        "Guangyuan Dong",
+        "Tao Zhu",
+        "Hao Luo",
+        "Jiahui Qu",
+        "Kaijie Chen",
+        "Xueyang Kang",
+        "Yeqiang Wang",
+        "Ling Huang"
+      ],
+      "abstract": "Autoregressive decoding collapses the soft next-token distribution into a single hard token at every step, irreversibly discarding the model's uncertainty about alternative continuations. Recent training-free methods such as Soft Thinking re-inject this signal by replacing the \\emph{input embedding} with a soft mixture $\\esoft$ and use an entropy-based stopping rule. We center the mixture on the emitted embedding to obtain the \\emph{uncertainty differential} $\\D = \\esoft - \\ehard$. Our method, \\textbf{Residual Thinking Injection} (\\ours{}), adds $α\\D$ to the post-attention residual stream of the first transformer block on the next decoding step. The differential carries two components at once: a direction, pointing away from the committed token toward the suppressed alternatives, and a self-scaling magnitude. In argmax-anchored probes, $\\dnorm$ correlates with top-$K$ entropy (Pearson $r{=}0.93$--$0.96$ across four model conditions). \\ours{} uses one development-tuned scalar $α$ and requires no entropy threshold. Across five seeds, AIME2025 pass@8 improves by $6.67$--$10.00\\pp$ on three Qwen3 sizes using coefficients selected on MATH500 development data. We also observe gains on MATH500 and IFEval, including $5.0\\pp$ and $3.3\\pp$ on Llama-3.2-3B, respectively. https://github.com/TomySu404/ResidualThinking_Injection",
+      "url": "https://arxiv.org/abs/2612.14564",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "github_url": "https://github.com/TomySu404/ResidualThinking_Injection",
+      "score": 0.8822
+    },
+    {
+      "id": "2612.14880",
+      "title": "Alfa 1: Efficient Pretraining of a Small Bilingual Spanish/English Model",
+      "authors": [
+        "Álvar-Ginés Legaz-Aparicio"
+      ],
+      "abstract": "We present Alfa 1, a ~520M-parameter language model trained from scratch (own tokenizer, corpus and recipe, no pre-existing weights) with Spanish as the main language of the corpus and a Llama/Qwen-style architecture (RoPE, RMSNorm, SwiGLU, GQA). To the best of our knowledge, it is the first general-purpose model below one billion parameters, with a modern architecture and an Instruct variant, trained from scratch with Spanish as its main language. The report is written for readers who want to train their own model: each design decision (size, tokenizer, corpus mixture, progressive context window, WSD schedule) is justified by its principle and supporting data, and the defects found are documented. Training follows three stages: warmup, a WSD stable phase, and a final annealing phase in which the learning rate decays while the mixture is enriched with higher-quality sources, code, mathematical reasoning and general knowledge. The budget is 80B tokens (65B main pretraining, 15B annealing) with a final context of 8,192 tokens. The evaluation combines standard benchmarks, an in-house Spanish benchmark and an analysis of free-form generation, where Alfa 1 obtains the highest Spanish score among the evaluated models of its scale (6/10 versus 5 for Qwen2.5-0.5B and 3 for Qwen3-0.6B), second only to Salamandra-2B, a model four times larger. Alfa 1 Instruct is also evaluated on IFEval-es, MT-Bench and Spanish Bench against a control: the Qwen2.5-0.5B base fine-tuned with the same corpus and recipe. Instruction following barely changes with the base model, while reading comprehension improves with the larger pretraining budget; with a single control, this separation is indicative only. Training ran on a single consumer GPU; the model fits on embedded boards such as the Raspberry Pi and is meant as a base for autonomous systems and collaborative robotics that interpret instructions in Spanish.",
+      "url": "https://arxiv.org/abs/2612.14880",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8818
+    },
+    {
+      "id": "2612.14710",
+      "title": "Vectaix C1: Compact Bilingual Chemistry Reasoning, Calibrated Verification, and Budget-Optimal Multi-Model Fusion",
+      "authors": [
+        "Shuai Wu",
+        "Zhijun Wang"
+      ],
+      "abstract": "We introduce Vectaix C1, an open-weight family of compact English and Chinese chemistry reasoning models and calibrated verifiers spanning 0.75B to 8.95B parameters: Vectaix C1 Pro (8.95B), Vectaix C1 (4.21B), Vectaix C1 Lite (0.75B), the calibrated verifier Vectaix C1 Decision (4.21B), and the 1.01B from-scratch Dense Llama control Vectaix C1 Exp. Guarded by bilingual Aho-Corasick contamination auditing, Vectaix C1 executes a four-stage full-parameter pipeline: 337.98M-token Chemistry Continued Pretraining with 12% bilingual STEM replay, ChatML Hybrid-Thinking SFT on 18,008 bilingual chemistry and olympiad problems, hard-mined verifiable GRPO across 21 deterministic quantitative chemistry generators, and post-hoc temperature-calibrated verification reaching T* = 3.4327, ECE = 0.0251, AUROC = 0.9531, and ABSTAIN F1 = 1.0000.\n  Specialization compresses reasoning traces by 4.3x to 4.7x down to 324-352 mean tokens with under 0.5% truncation, enabling a five-member local committee on OpenMined ScreamingFace 0.1.19 to run in 1.47x the token budget of a single verbose 9B base call with zero extra VRAM via virtual route aliases. Across all 2,785 items of official inspect-chembench with zero failures, Vectaix C1 Fusion Adjudicator reaches 0.5867 (+10.88 pp over Qwen3.5-9B nothink, p = 1.79e-28; +48.80 pp over ChemDFM-v1.5-8B) and 69.14% on open-ended numeric items (+13.99 pp, p = 2.04e-6; oracle 0.7350). On external out-of-distribution MMLU-Pro Chemistry (1,132 ten-option items), Vectaix C1 Fusion Vote achieves 0.7420 (+7.07 pp over Pro-Solo, p = 1.66e-13; +8.30 pp over Qwen3.5-9B nothink, p = 6.00e-10; oracle 0.8772). Formulating test-time orchestration as a strictly causal two-stage MILP solved with Gurobi 14.0.0 under five-fold out-of-fold validation yields up to 2.9x compute speedup, -38.7% training-free OOD compute reduction, and 94.88% selective accuracy at 50% coverage (AURC = 0.0874).",
+      "url": "https://arxiv.org/abs/2612.14710",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-09",
+      "score": 0.8818
+    },
+    {
+      "id": "2612.15066",
+      "title": "SafeGuide: From Refusal to Positive Guidance, A Large-Scale Bilingual Dataset for LLM Safety Alignment",
+      "authors": [
+        "Qingyuan Zhong",
+        "Zhan Yu",
+        "Jing Zhao",
+        "Hao Li",
+        "Zhe Zhao",
+        "Yanlin Wang",
+        "Zhenxiang Yan",
+        "Jiachi Chen"
+      ],
+      "abstract": "The rapid advancement of Large Language Models (LLMs) has highlighted the importance of ensuring their safety. However, progress in LLM safety alignment is hindered by two limitations: (1) current research mainly focuses on designing safety benchmarks and safety classifiers, with little emphasis on developing training datasets; and (2) existing public safety alignment datasets suffer from limitations, including limited coverage of safety categories, low-quality responses that rely on refusals or evasions, and a monolingual (primarily English) focus. These limitations hinder safety improvements and contribute to an infamous \"alignment tax\". To address these issues, we introduce SafeGuide, a large-scale, high-quality, and bilingual (Chinese-English) dataset designed for LLM safety alignment through Supervised Fine-Tuning. SafeGuide aims to enable models to provide more helpful and constructive positive guidance in response to unsafe queries, rather than issuing simple refusals. We first construct a two-level fine-grained safety taxonomy comprising 10 domains and 56 categories. Based on this, we expand the coverage of data categories using an improved self-instruct method. To ensure high-quality and diverse responses, we utilize a two-stage rejection sampling process guided by a unified 3H (Helpful, Honest, Harmless) Quality Assessment Model. SafeGuide comprises 150,558 samples. Our experiments on Llama-3.1 and Qwen3 demonstrate that fine-tuning on SafeGuide dataset enhances both safety and positive guidance capabilities, while mitigating the alignment tax, and demonstrates generalization to adversarial jailbreak attacks. Our method has been applied in Tencent's safety and trustworthy LLM production environment, demonstrating effective reduction of refusals and improved positive guidance performance. We release the code and data at: https://github.com/qing-yuan233/SafeGuide.",
+      "url": "https://arxiv.org/abs/2612.15066",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-09",
+      "github_url": "https://github.com/qing-yuan233/SafeGuide.",
+      "score": 0.8815
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
