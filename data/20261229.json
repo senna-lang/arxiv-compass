@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-29",
+  "collected_at": "2026-12-29T15:45:21.903790+09:00",
+  "papers": [
+    {
+      "id": "2612.43735",
+      "title": "SHED: Decoupling Parametric Knowledge from Agentic Capabilities in Large Language Models",
+      "authors": [
+        "Zhixuan Liu",
+        "Wenxuan Zhu",
+        "Yu Wu",
+        "Wenjun Wang",
+        "Xuning He",
+        "Xue Jiang",
+        "Yihong Dong"
+      ],
+      "abstract": "Coding agents can acquire facts on demand via retrieval and tools, yet still rely on model capacity to plan, interpret evidence, and act. We therefore ask: Can parametric knowledge be decoupled from agentic capabilities in LLMs? Probing and intervening on four sparse mixture-of-experts models, we find that factual recall and interactive execution partially dissociate across routed experts, whereas open-book reading shares QA-preferring experts and long prompts obscure short actions. We propose SHED, a training-free method scoring experts by post-normalization shifts in execution and evidence use, upweighting short actions and passage-aided answer tokens via specificity. Across three Qwen generations, 50% pruning cuts closed-book recall below 40% of the parent while keeping over 89% of open-book accuracy and 88% of interactive score, doubling concurrent 8K KV capacity. SHED leads all three baselines at 50% and 62.5%, widening its margin to 4.0-6.5 points at 62.5%, and transfers without retuning to diffusion and hybrid Mamba-2 MoEs. Analysis further traces counterfactual gains to weakened priors and maps boundaries across multi-step control, synthesis, and post-trained checkpoints.",
+      "url": "https://arxiv.org/abs/2612.43735",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8961
+    },
+    {
+      "id": "2612.43282",
+      "title": "FreeInference: Serving Agents, with Agents, for Free",
+      "authors": [
+        "Muxin Tian",
+        "William Nixon",
+        "Akira van de Groenendaal",
+        "Yiyu Liu",
+        "Juncheng Yang"
+      ],
+      "abstract": "Broadening access to AI benefits users while generating production workloads valuable for research on efficient large language model (LLM) serving. Open-weight models alone are insufficient: self-hosting requires computing resources and expertise, while commercial APIs incur recurring costs.\n  To this end, we operate FreeInference, a free public inference service that, as of December 2026, has served over 19 million requests and about 2 trillion tokens with three part-time maintainers. To sustain the service with limited resources, we developed HybridInference, an open-source serving gateway that combines local inference engines with elastic external serving capacity. We complement hybrid inference with simplicity-oriented system design and AI-assisted development and operation, finding maintainer effort increasingly valuable in establishing specifications and maintaining system-wide understanding. Our production measurements reveal challenges in serving agents: despite substantially longer contexts, coding requests require comparable amounts of uncached input at the median to programmatic API requests, while prefill bursts are often shorter than inference engine initialization times. We open-source our serving software and will release anonymized production workloads and fine-grained infrastructure telemetry to provide an open observability platform for inference systems research.",
+      "url": "https://arxiv.org/abs/2612.43282",
+      "categories": [
+        "cs.DC",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8955
+    },
+    {
+      "id": "2612.43564",
+      "title": "FastLoop: Accelerating Inference of Looped Language Models",
+      "authors": [
+        "David Berghaus",
+        "Rafet Sifa",
+        "Volkan Cevher",
+        "Arber Zela"
+      ],
+      "abstract": "Looped language models reuse a block of layers several times per token, which lets a small model match the accuracy of larger ones with a smaller GPU memory footprint. Standard inference, however, runs a token's loops one after another, keeps a separate key-value cache for every loop and processes the prompt at full depth. We present FastLoop, a training-free inference library for looped models, with a CUDA engine and ports to llama.cpp and MLX. FastLoop runs the loops of consecutive tokens in parallel, keeps per-loop caches only for recent tokens and prefills the prompt with a single loop. The parallel decoder is exact: in exact arithmetic, it provably emits the same tokens as sequential decoding, for greedy decoding and top-p sampling alike. The two cache shortcuts are approximations, so we evaluate them on downstream tasks. On Dory1.0-4B, FastLoop decodes more than twice as fast as four-loop decoding at close to one-loop memory, with no significant accuracy loss on reasoning, instruction-following, long-context and agentic benchmarks. With FastLoop, Dory needs about as much memory as Qwen3.5-4B and matches Qwen3.5-9B on AIME 2025 and SWE-bench Verified. The parallel decoder also speeds up Ouro and Huginn. Code: https://github.com/David-Berghaus/fastloop",
+      "url": "https://arxiv.org/abs/2612.43564",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-27",
+      "github_url": "https://github.com/David-Berghaus/fastloop",
+      "score": 0.8935
+    },
+    {
+      "id": "2612.43049",
+      "title": "CORNER: Sample-Efficient Assignment of Language Models in Agentic Workflows",
+      "authors": [
+        "Aymen Echarghaoui",
+        "Ramesh Johari",
+        "Emily Fox"
+      ],
+      "abstract": "Agentic workflows decompose a problem into stages, each of which can be run by a different language model. Using the most capable model at every stage can be too costly and may not be warranted as a lower-cost model may be sufficient for some stages. This motivates the search for a budget-aware assignment of models to stages. With $K$ stages and $L+1$ models there are $(L+1)^K$ model assignments to consider, and each must be run on many tasks to assess its quality. We ask how to find the best one within a cost budget. A naive approach would enumerate all choices, but this is often too costly. We instead propose an approach, CORNER, that translates the search over $(L+1)^K$ model assignments to running only $O(KL\\log(KL))$ of them per task. We focus on workflows that can be structured as a directed acyclic graph (DAG). Our key insight is that the quality of an assignment can be learned from the experience of other assignments, so the qualities of assignments need not be estimated independently. CORNER expresses the gain of an intermediate model at a stage as a learned fraction of the gain of the most capable model, given by a Bayesian network on the workflow's DAG. Although CORNER runs only $O(KL\\log(KL))$ assignments per task, instead of $(L+1)^K$, it is able to predict the quality of every assignment from their end-to-end performance alone. On text-to-SQL, financial question answering and software engineering, CORNER chooses assignments as good as those of evaluating every assignment, with about $4$ to $8\\times$ fewer runs, when considering models differing in capability. On synthetic workflows with $20$ stages, CORNER yields about $10^{11}\\times$ fewer runs.",
+      "url": "https://arxiv.org/abs/2612.43049",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8927
+    },
+    {
+      "id": "2612.42955",
+      "title": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
+      "authors": [
+        "Jon Saad-Falcon",
+        "Avanika Narayan",
+        "Catherine Deng",
+        "Ravenor Davion",
+        "Elliot Slusky",
+        "Amirreza Zeinali",
+        "Matthew Hart",
+        "John Hennessy",
+        "Azalia Mirhoseini",
+        "Christopher Ré"
+      ],
+      "abstract": "Language model inference is shifting toward agentic tasks that run for hundreds of model turns, so deployments should be evaluated per completed task rather than per model query. Completing a task spans the models that run, the middleware that serves them, and the machines they run on. We call this decision space the Intelligence Control Plane and one instantiation within it an Intelligence System, and we measure completed-task cost in dollars and joules across 18 model tiers on TerminalBench V2.1, SWE-bench Verified, GAIA, and Terminal-Bench 4.0. We find that a simple structure, local-first escalation, performs strongly: a local model attempts every task, and only its observed failures escalate, first to an open-weight model on owned accelerators and then to a provider model. On TerminalBench V2.1 this Intelligence System keeps 75.1% of tasks on a laptop and sends 7.6% to a closed-source provider, reaching 86.3% at $53\\times$ lower cost than the Claude Fable 5.1 anchor on owned hardware, and on that basis no single model we measure is both more accurate and cheaper. The laptop draws more joules per solved task than a datacenter accelerator serving sixteen agents, but the deployment owns it rather than renting it, so each task is charged only for electricity. Local-first escalation repeats its result on SWE-bench Verified but not on GAIA, where local failures are hard to observe, or Terminal-Bench 4.0, where the local model rarely succeeds; there the most accurate system starts from the open-weight model. Which system is cheapest depends on the accuracy target and on whether accelerators are owned or rented, so a deployment should fix a strategy rather than a configuration and re-select models, middleware, and machines as new ones become available",
+      "url": "https://arxiv.org/abs/2612.42955",
+      "categories": [
+        "cs.CL",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8905
+    },
+    {
+      "id": "2612.43935",
+      "title": "YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention",
+      "authors": [
+        " YuLan Hybrid Team"
+      ],
+      "abstract": "Pre-training large language models (LLMs) remains computationally demanding, posing significant barriers to research groups with limited access to large-scale computing infrastructure. In this report, we present YuLan-Hybrid, a 34B-parameter Mixture-of-Experts (MoE) language model with 2B activated parameters per token, developed under constrained computational resources. YuLan-Hybrid integrates linear and sparse attention mechanisms to improve the computational efficiency of long-context modeling and supports context lengths of up to 512K tokens. To reduce computational costs, we progressively transform our previously developed 2.42B-parameter dense model, YuLan-Mini, into the target hybrid architecture through three major stages: linear attention conversion, MoE upcycling, and sparse attention conversion, involving approximately 1T additional training tokens in total. Throughout this process, despite severe computational constraints, we systematically explore architectural variants, data curation strategies, and training optimizations, while developing and optimizing our training infrastructure across both GPUs and NPUs. Extensive evaluations of both the base and instructed models show that YuLan-Hybrid is competitive on selected mathematical and coding benchmarks and achieves strong results on the evaluated agentic benchmarks. Related resources will be released at https://github.com/RUCAIBox/YuLan-Hybrid.",
+      "url": "https://arxiv.org/abs/2612.43935",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-27",
+      "github_url": "https://github.com/RUCAIBox/YuLan-Hybrid.",
+      "score": 0.8891
+    },
+    {
+      "id": "2612.43552",
+      "title": "CroTab: Cross-Rendering Self-Distillation for Robust Table Reasoning",
+      "authors": [
+        "Shenghao Ye",
+        "Wang Luo",
+        "Yue Yu",
+        "Yu Guo",
+        "Shuangwu Chen",
+        "Xiaobin Tan",
+        "Jian Yang"
+      ],
+      "abstract": "Table reasoning is a core capability of large language models. Tables in real-world applications come from many sources, so the same table can take many surface forms: it can be serialized in different ways, and its rows and columns reordered without changing its content. We refer to these surface forms as table renderings. However, prior studies find that models perform differently across renderings of the same table. Our systematic analysis reveals three observations: models exhibit clear performance gaps across renderings; these gaps stem from severe cross-rendering inconsistency, as a model is neither consistently correct nor consistently incorrect across renderings of one table; and their potential ceilings lie far above their actual performance. We further find that these capabilities are complementary, since samples answered incorrectly under one rendering are often answered correctly under another. This leads to our idea of letting the model learn from itself across renderings. We propose CroTab, a cross-rendering self-distillation framework that dynamically selects teachers for each sample, aligns only the answer and the evidence on the original table, and leaves the reasoning free. Averaged over four benchmarks, CroTab improves accuracy by 2.0 to 4.7 points and reduces answer inconsistency by 3.6 to 5.0 points over the strongest baseline on every backbone.",
+      "url": "https://arxiv.org/abs/2612.43552",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8891
+    },
+    {
+      "id": "2612.42782",
+      "title": "Cyrene: Policy Compliance under Agent Context Compaction via Rule Externalization and Enforcement",
+      "authors": [
+        "Shenrui Ma",
+        "Chong Shi",
+        "Qianshan Wei",
+        "Tao Wang",
+        "Qi Li"
+      ],
+      "abstract": "Language model agents use context compaction to manage long interactions. Even when a summary retains a user's instructions, the agent may issue tool calls that violate them. To understand this gap, we conduct a mechanistic analysis of how compaction affects decision-making during tool use. First, after compaction, agents attend less to rules in summaries and more often invoke tools prematurely. Second, agents may supply non-compliant arguments even for permitted tools. Specifically, compaction shifts hidden states in nearly orthogonal directions across tasks during argument generation, limiting the transferability of steering. Once generated, the arguments themselves help retrieve the applicable rules. To align tool calls with user instructions, we propose Cyrene, a training-free agent harness that preserves and enforces task-specific rules. To keep rules salient, Deterministic Rule Externalizer preserves them verbatim as system-level instructions. Since prior interactions can determine permissions, Provenance-Indexed Memory Compiler links verified facts to their source turns. To prevent violations after tool selection, Archive-Grounded Policy Enforcer checks arguments against retrieved rules and corrects conflicting values before execution. Our evaluation spans five benchmarks. On ARCBench-100K, Cyrene achieves a 1.0% violation rate and 100% rule retention across six models. Overall, Cyrene improves policy compliance while preserving task performance under substantial context compression. Code will be released on GitHub.",
+      "url": "https://arxiv.org/abs/2612.42782",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8886
+    },
+    {
+      "id": "2612.43880",
+      "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+      "authors": [
+        "Jason McInerney"
+      ],
+      "abstract": "The accuracy reported for a retrieval-augmented generation or agent-memory system can mislead when its questions are answerable without retrieval, when its judge or answer key grades incorrectly, or when the comparison gives competing systems different token budgets. ProvGauge is an open-source audit that tests for each of these on a team's own questions, corpus, and logs: Regime measures accuracy without documents, Grader Audit compares a panel of judges and checks the answer key, and Lift compares the system with flat retrieval at equal tokens. We measured each diagnostic's error rates on cases with known answers. For planted differences from -10 to +15 points, when Lift declared one system more accurate, it was the correct one; with 200 questions it detected a 10-point gain in 97% to 100% of replicates, and falsely found equivalence in 0.5%. The answer-key auditor flagged all 30 keys with planted errors, but half or more of its flags on real keys were false, so a person must review them. An audit of Mem0 on 400 LoCoMo questions shows how much these choices matter. At equal evidence tokens, Mem0's memories were 14 to 16 points more accurate than flat retrieval; once the baselines also received the tokens that Mem0 spent building its memory, flat retrieval was 6 to 7 points more accurate. With every question removed whose key our review or an independent audit of LoCoMo found wrong, flat retrieval still led by 5.2 points, short of significance under the majority grades. A strict judge, applied to every system alike, cut Mem0's lead by about half, and on the first 120 questions it left the comparison unresolved. Who grades can change the size of a reported difference, and which tokens count can reverse its direction. ProvGauge reports these effects with measured error rates, so a team can judge whether the added complexity of a retrieval or memory architecture improves accuracy.",
+      "url": "https://arxiv.org/abs/2612.43880",
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8882
+    },
+    {
+      "id": "2612.42939",
+      "title": "OrderCover: Structure-Aware Budgeted Search over Prompt-Component Orders",
+      "authors": [
+        "Phong Do",
+        "Arshad Jhumka",
+        "Gabriele Pergola"
+      ],
+      "abstract": "Prompt optimization typically rewrites instructions or selects demonstrations, although reordering existing components can change model behavior while keeping their text fixed. We formulate fixed-content prompt-order optimization and introduce OrderCover, a budgeted method that selects candidate permutations using structural feature coverage and Kendall-distance separation. Candidate construction uses only permutation structure, without labels, logits, gradients, or model scores. We evaluate OrderCover through complete landscapes across 10 tasks and 7 models, held-out application prompts, and composition with GEPA and MIPROv2. In the controlled suite, OrderCover improves the original Anchor by 3.35 percentage points, recovers 82.99% of the available Anchor-to-Oracle headroom, and exceeds budget-matched Random by 0.46 points; with selection and evaluation on disjoint example halves, these gains are 2.70 and 0.44 points. On application prompts, it improves Anchor in 12 of 15 cells, although the aggregate confidence interval includes zero. After content optimization, order search adds 1.48 points on average across 24 cells and improves 19 of them. Order headroom persists for strong starting orders and after content optimization, although the advantage over budget-matched Random is modest. OrderCover offers a transparent, content-preserving post-processing step for prompts whose components can be moved as whole units.",
+      "url": "https://arxiv.org/abs/2612.42939",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8863
+    },
+    {
+      "id": "2612.43378",
+      "title": "EffConf: Efficient Confidence Calibration for Large Language Models",
+      "authors": [
+        "Zihan Zhu",
+        "Qiongkai Xu"
+      ],
+      "abstract": "Enabling large language models (LLMs) to accurately express confidence in their answers is essential for reliable decision-making, yet current LLMs often verbalize high confidence in incorrect answers. Confidence calibration aims to address this mismatch, but a practical calibrator should also be (1) efficient, adding negligible cost to every query, and (2) broadly applicable to both white-box and black-box LLMs, since many of the most capable models are accessible only through APIs. Existing calibration methods do not jointly satisfy these properties: they either probe or fine-tune the LLM, which requires white-box access, or rely on multiple inference passes per query. We propose EffConf, an efficient calibration framework that leverages signals extracted when the LLM generates its verbalized confidence token: the confidence logit vector or hidden state for white-box LLMs, and the confidence log-probability vector returned by APIs for black-box LLMs. These signals come from standard generation, allowing EffConf to operate without fine-tuning or additional inference passes. Experiments across five LLMs and five question-answering benchmarks show that EffConf generally outperforms strong baselines, remains effective with limited training data, and generalizes well to out-of-distribution datasets.",
+      "url": "https://arxiv.org/abs/2612.43378",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8857
+    },
+    {
+      "id": "2612.44151",
+      "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+      "authors": [
+        "Zhengjun Huang",
+        "Zhoujin Tian",
+        "Junle Chen",
+        "Yongqi Li",
+        "Yao Tian",
+        "Hao Zhang",
+        "Yue Pang",
+        "Qintian Guo",
+        "Zhaoquan Gu",
+        "Xiaofang Zhou"
+      ],
+      "abstract": "Long-horizon agents accumulate massive state-action trajectories, yet flat retrieval severs state structure and transition causality while coding agents incur high latency. Meanwhile, rewriting logs into prose via a compact controller introduces structural omission and false premise refutation. We therefore propose SPECTRA, a long-horizon agentic memory framework that reformulates memory retrieval from lossy prose summarization into structured pointer evidence compilation. SPECTRA pairs an offline three-layer structural and state-diff store with a budget-conditioned navigator aligned via leakage-free multi-teacher consensus and prefix-aligned step preference optimization, compiling verbatim trajectory spans online under a completeness-constrained premise gate. Experiments across three long-horizon agentic memory benchmarks demonstrate that SPECTRA consistently surpasses retrieval, abstractive, graph, and summary-controller memories while cutting matched-stack query latency by over 5 times.",
+      "url": "https://arxiv.org/abs/2612.44151",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-28",
+      "score": 0.8849
+    },
+    {
+      "id": "2612.43997",
+      "title": "Memory Self-Play: Self-Evolving Memory Agents That Learn from Raw Conversations Alone",
+      "authors": [
+        "Ahmed Bahloul",
+        "Sikuan Yan",
+        "Yilun Liu",
+        "Zhengxi Lu",
+        "Yuqicheng Zhu",
+        "Boliang Liu",
+        "Yujun Wang",
+        "Zefeng Wang",
+        "Yanchen Liu",
+        "Volker Tresp",
+        "Yunpu Ma"
+      ],
+      "abstract": "Memory is becoming a core capability of LLM agents: it enables LLM agents to record and recall past events and conversation details across many sessions that may span days, months, or years. Training models to manage such memory well remains a central challenge. Existing methods train with downstream question-answer (QA) pairs, which are typically annotated by humans or generated by a stronger teacher model, making them costly to scale. We introduce Memory Self-Play (MemSP), which instead trains a self-evolving memory agent from raw multi-session conversations alone. To learn from raw conversations, one language model plays three roles: the writer manages a token-budgeted memory, the proposer reads the conversation and poses questions about it, and the solver answers these questions using only the memory curated by the writer. The three roles are trained jointly with reinforcement learning and rewarded by their effect on one another, so they co-evolve and push the agent's own frontier without external supervision. Experiments show that MemSP substantially improves memory agents across model sizes and families and transfers to benchmarks unseen during training.",
+      "url": "https://arxiv.org/abs/2612.43997",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8849
+    },
+    {
+      "id": "2612.43974",
+      "title": "AEGIS: On-Device, Reversible Redaction of Client Information in Lawyers' Prompts to Cloud Language Models",
+      "authors": [
+        "Or Cohen-Sasson"
+      ],
+      "abstract": "A lawyer who sends a client matter to a cloud language model discloses the client's identity to a third party. We describe AEGIS, an application that removes identifying details from a prompt on the lawyer's own computer, sends placeholders in their place, and restores the details in the answer. It combines a BERT named-entity model with 49 pattern detectors, a filter that keeps public legal references readable, a per-conversation placeholder table with coreference, and three levels that grade how much of a place or an amount the model may see. On 400 templated prompts with 2,586 planted direct identifiers, AEGIS removed 99.96% and kept all 494 legal references readable; Presidio in its default configuration removed 68.7% and kept 65.0%. On a held-out set of 180 prompts that a language model wrote from written instructions alone, AEGIS removed 89.0% of 1,117 direct identifiers (Presidio: 59.0%). Its misses were mainly identifying numbers in layouts it had not anticipated, the ZIP codes of addresses that carry a unit number, and names in capitals or in lower case. In a three-arm experiment on thirty legal tasks, redaction at the Standard level cost no measurable answer quality (-0.003 on a scale from 0 to 1; 95% interval -0.022 to +0.014), and the Strict level, which hides amounts, cost 0.032. We also report the eight leaking defects that an adversarial review found in an earlier version that had passed its own tests. All test data are synthetic.",
+      "url": "https://arxiv.org/abs/2612.43974",
+      "categories": [
+        "cs.CL",
+        "cs.CR",
+        "cs.CY"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8846
+    },
+    {
+      "id": "2612.42852",
+      "title": "When Thought Takes Hold: Persistent Reasoning Memory for Long-Horizon LLM Agents",
+      "authors": [
+        "Wenhao Yuan",
+        "Chenchen Lin",
+        "Jian Chen",
+        "Jinfeng Xu",
+        "Handi Chen",
+        "Zewei Liu",
+        "Edith Cheuk-Han Ngai"
+      ],
+      "abstract": "Long-horizon LLM agents reason across multiple interaction rounds while incorporating new observations and intermediate results. However, crucial reasoning information may remain implicit in internal representations and be underutilized in subsequent computation, while final answers may fail to reflect conclusions established during reasoning. Existing approaches often preserve reasoning histories or extend context, but pay limited attention to maintaining evolving internal states throughout reasoning and answer generation. In this paper, we propose \\textbf{P}ersistent R\\textbf{e}asoning-\\textbf{S}tate In\\textbf{t}egrati\\textbf{o}n (\\textsc{Pesto}), a latent memory framework for long-horizon LLM agents that consolidates latent reasoning evidence across interaction rounds and carries it forward to subsequent reasoning and final-answer generation. We maintain this state through gated memory updates and integrate it into Transformer computation via memory-guided attention. To learn effective memory use, we align future predictions and internal representations with a full-context reference under masked reasoning histories, then train answer generation to follow memory-grounded conclusions under complete and partially masked reasoning contexts. Experiments across long-horizon reasoning benchmarks demonstrate consistent improvements in task performance and answer faithfulness over competitive baselines.",
+      "url": "https://arxiv.org/abs/2612.42852",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8842
+    },
+    {
+      "id": "2612.42942",
+      "title": "Convention Consistency Matters: Reliable Answer Selection in Financial Document Question Answering",
+      "authors": [
+        "Yuwei Cheng",
+        "Qiyuan Liu"
+      ],
+      "abstract": "Question answering over financial documents requires accurate evidence retrieval, numerical computation, and consistent interpretation of reporting conventions. Reporting conventions determine which source editions, reporting periods, data entries, and calculation methods are used to get an answer. We study convention consistency in multi-document financial reasoning, developing a hierarchical agent harness on the public OfficeQA development set that combines parallel retrieval, code-based computation, explicit convention policies, and candidate-answer arbitration. We competed in the OfficeQA Pro v2 live competition on a held-out set with Claude Opus 4.8 as the shared model; evaluated blind in real time, our harness achieved 51.1% accuracy, versus 32.2% for Claude Code and 34.4% for Databricks Genie. Trace analysis shows that our agent can retrieve relevant evidence and compute correctly yet select conventions inconsistent with reference answers, sometimes rejecting the reference-aligned candidate; ablations further show that a larger time budget improves completion without eliminating these mismatches. Moreover, auditing the public OfficeQA development set reveals convention inconsistencies in multiple reference answers, showing that reference-answer consistency matters alongside agent design, a pattern further reflected in the benchmark maintainers' subsequent version 2.1 revision of 18 of the 90 competition questions. Together, these findings underscore the need for both convention-consistent evaluation and auditable, convention-aware agent design. Our code is available at https://github.com/yuwei-cheng/agent_design.",
+      "url": "https://arxiv.org/abs/2612.42942",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-26",
+      "github_url": "https://github.com/yuwei-cheng/agent_design.",
+      "score": 0.8838
+    },
+    {
+      "id": "2612.43082",
+      "title": "Cost or Coverage: Agent Orchestration under Access Scopes",
+      "authors": [
+        "Ziruo Zhao",
+        "Zining Zhu"
+      ],
+      "abstract": "As LLM-based multi-agent systems grow more complex, orchestration increasingly requires coordinating specialized agents while controlling resource use. When agents have overlapping access to information sources and different engagement costs, this becomes a joint inference-and-allocation problem: the orchestrator must infer which sources contain the required evidence and select a low-cost agent set that covers them. Whether current LLMs can coordinate these decisions remains unclear. To quantify the orchestrators' coordination capabilities, we compile a benchmark containing 178 two-source queries, a fixed team of eight access-scoped agents, two retrieval-grounded engagement-cost schemes, and oracle retrieval that isolates orchestration from retriever error. Across eight model configurations, first-attempt behavior separates into narrow commitment, which limits cost but frequently misses required sources, and broad hedging, which achieves higher coverage through substantial over-engagement. Revealing the required sources largely resolves the former but not the latter. In the revision round, outcome feedback facilitates correction, while cost feedback can induce more restrained routing but does not reliably reduce cost without sacrificing task success. Overall, models respond well to individual source or cost signals, but struggle to balance them when both coverage and cost must be optimized jointly.",
+      "url": "https://arxiv.org/abs/2612.43082",
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8826
+    },
+    {
+      "id": "2612.42720",
+      "title": "LoopIn: Closed-Loop Latent Reasoning with Frozen Large Language Models",
+      "authors": [
+        "Qing-Yuan Shi",
+        "Zhi-Hui Zhan",
+        "Jun Zhang"
+      ],
+      "abstract": "Latent reasoning lowers chain-of-thought (CoT) token cost in large language models (LLMs) by moving intermediate steps into continuous vectors. Despite recent progress, existing methods face a dilemma: in-model methods modify LLM weights, whereas open-loop modular methods keep the LLM frozen by leaving it silent until decoding. To address this dilemma, we shift modular latent reasoning from one-way drafting to closed-loop interaction and introduce LoopIn, which pairs a frozen LLM with a lightweight external reasoner. Specifically, the frozen LLM encodes the prompt once and reads each latent draft against the cached prompt, returning hidden-state feedback for the reasoner's bounded multi-round updates. Only the reasoner is trained via supervised fine-tuning and GRPO through the frozen LLM without intermediate supervision, leaving native CoT intact. Across five benchmarks and three frozen backbones (1.5B-8B), LoopIn is: (1) accurate, outperforming efficient-reasoning and open-loop baselines with up to +3.5 Pass@1 and +7.7 Pass@4 (+11.2 out-of-domain) over native CoT; (2) efficient, cutting latency and tokens by over 27% versus Latent Reasoning Tuning with constant KV-cache memory; and (3) feedback-driven, losing up to 7.6 Pass@1 points without live feedback.",
+      "url": "https://arxiv.org/abs/2612.42720",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-26",
+      "score": 0.8824
+    },
+    {
+      "id": "2612.43236",
+      "title": "CAPS: Taming Failure Tails in RLVR Without Rewarding Surrender",
+      "authors": [
+        "Juntao Xu",
+        "Qichao Zhao",
+        "Zihan Wang",
+        "Ruicheng Zhang",
+        "Zhouyang Jiang",
+        "Hoi Fan Au",
+        "Xinyu Wang"
+      ],
+      "abstract": "Reasoning models trained with reinforcement learning from verifiable rewards (RLVR) spend a large share of their tokens on wrong answers: on DeepSeek-R1-Distill-Qwen-1.5B, failures consume 55% of per-suite benchmark tokens and 63.5% of training tokens, nearly 3x longer than correct ones. Effective length shaping must therefore tame failure tails without rewarding surrender. Auditing real RLVR rollouts exposes three breakdowns: charge-all penalties reward the shortest failure in 66% and 74% of all-wrong groups even after reward clipping once baselines are subtracted; group std-normalization cancels the length price across non-degenerate uniform groups covering up to 55% and 71% of training groups and impairs adaptive controllers; and correct-only methods avoid surrender only by leaving failure tails unpriced and unbudgeted. Viewing bounded zero-sum advantages as target distributions over sampled rollouts, we govern where target probability mass flows under one rule: probability may leave a failure, never enter one. Formalizing this cap inside a minimum-KL projection yields Capped Projection Shaping (CAPS), an analytic, bounded, zero-sum operator with under 0.1% advantage overhead that pairs advantage-level failure safety and an exact Jeffreys shortening identity with a scale-invariant, dual-inspired budget controller. Across six math benchmarks on R1-Distill-Qwen-1.5B/7B under identical dimensionless parameters, CAPS cuts tokens 53% on both scales, reaches top 1.5B accuracy at 58.2% while matching 7B Base at 68.5%, slashes 16k truncation, and wins AES at 0.68 and 0.52. As a drop-in, cost-agnostic operator, CAPS extends budgeted RLVR naturally to broader reasoning domains and resource constraints.",
+      "url": "https://arxiv.org/abs/2612.43236",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8821
+    },
+    {
+      "id": "2612.44020",
+      "title": "Sim-to-Real Distillation and Adapter Scaling for Autonomous Laboratory Agents",
+      "authors": [
+        "Emmanuel A. Olowe",
+        "Danial Chitnis"
+      ],
+      "abstract": "Measurement automation is a long-horizon task in which later steps depend on earlier instrument states and readings. An autonomous agent must verify instrument identity, match load, range and time base to the signal, allow circuits to settle, acquire fresh readings after each change and safely disable all outputs. A wrong load setting or a stale waveform can invalidate subsequent measurements even when the final report appears plausible. Small language models can run on laboratory hardware, yet they lack the instrumentation knowledge of frontier models and drift over long procedures. Distilling from a larger teacher transfers procedural skills, but distilled models struggle to recover from errors, and backtracking in their reasoning spirals into loops. We fine-tuned Qwen3.5 models with 4 and 9 billion parameters on the teacher's procedures verified by execution in simulation, then applied post-training adapter scaling to weaken the learned weight update without retraining. In simulation, moderate scaling improved task completion. At full adapter strength we found a performance cliff as stalls rose sharply and completions fell. We then evaluated the models on real instruments. On a 22-task bench subset, 4B stalls fell from 13 at full strength to 3 at 70%, and runs ending in call loops fell from 9 to 1. Across 24 measurement tasks, correct setups rose from 0 to 9 at 4B and from 1 to 19 at 9B. Across 48 control and measurement tasks, completions rose from 15 to 23 at 4B and from 18 to 24 at 9B.",
+      "url": "https://arxiv.org/abs/2612.44020",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-27",
+      "score": 0.8819
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
