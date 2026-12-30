@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-30",
+  "collected_at": "2026-12-30T14:54:21.084540+09:00",
+  "papers": [
+    {
+      "id": "2612.46268",
+      "title": "Token-Efficient Reasoning in Large Language Models: Understanding, Methods, and Evaluation",
+      "authors": [
+        "Lihao Zhuang",
+        "Wei Chen",
+        "Delu Zeng"
+      ],
+      "abstract": "Large Reasoning Models trained with reinforcement learning and long Chain-of-Thought supervision perform well on mathematics, formal logic, programming, and scientific tasks, but their reasoning traces frequently become longer and more repetitive than accuracy gains justify. This survey reviews single-trajectory methods for maintaining or improving accuracy with fewer output tokens, counting both reasoning and answer tokens while setting aside parallel test-time scaling, serving-system optimizations, multi-model routing, tool-augmented agents, and readability analyses. We first review empirical causes of inefficiency, including overthinking, underthinking, training-induced length bias, limits on self-correction, redundancy-detection criteria, and token utility. For explicit methods, we separate two distinct dimensions: process efficiency controls how much explicit thinking a model performs, and representation efficiency changes the form of intermediate steps. We then cover implicit and latent reasoning methods, where output-token counts alone do not capture internal computation and must be read alongside latent depth, FLOPs, and latency. Covering literature through December 2026, we summarize evaluation metrics, reported accuracy-length trade-offs, multimodal extensions, and open evaluation problems.",
+      "url": "https://arxiv.org/abs/2612.46268",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.9033
+    },
+    {
+      "id": "2612.46157",
+      "title": "VISPO: Verification-State-Aware Policy Optimization for Reliable Multimodal Reasoning",
+      "authors": [
+        "Yanhui Zhang",
+        "Yuchen Zhang",
+        "Yue Zhuo",
+        "Cangqi Zhou"
+      ],
+      "abstract": "Reinforcement learning with verifiable rewards is crucial for enhancing the complex reasoning capabilities of multimodal language models. However, existing paradigms primarily rely on outcome supervision, providing sparse guidance for intermediate reasoning and lacking reliable verification signals to mitigate hallucination propagation. To address these limitations, we propose VISPO, Verification-State-Aware Policy Optimization, which trains an agentic verifier to acquire evidence through tool interactions, perform evidence-grounded verification across support, insufficient, and contradict states, and generate verification explanations. Moreover, VISPO introduces region-level advantage redistribution to enable state-aware credit assignment and alleviate credit misalignment. We construct a dual-agent pipeline that mines hard examples, verifies reasoning steps with tools, and filters trajectories to produce FGMV for step-level verifier supervision. Building upon VISPO, we further propose VISPO-R, a synergistic multimodal reasoning framework that leverages iterative verifier feedback via verification-aware hierarchical advantage assignment. Extensive experiments show that VISPO-R consistently improves Qwen3-VL backbones, achieving average relative improvements of 13.6%, 5.6%, and 10.3% on mathematical reasoning, general reasoning, and hallucination benchmarks.",
+      "url": "https://arxiv.org/abs/2612.46157",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8956
+    },
+    {
+      "id": "2612.46397",
+      "title": "Continual Self-Improvement for Personal Agents",
+      "authors": [
+        "Junming Liu",
+        "Zhicheng Zhang",
+        "Gongsheng Li",
+        "Yuze Zhao",
+        "Yingda Chen"
+      ],
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) has unlocked strong reasoning and tool-use capabilities in large language models, yet bringing recursive self-improvement (RSI) to personal agents remains constrained by the cost of authoring user-specific tasks and verifiers without eroding general competence. We present an open-source framework for data-free agentic RSI in which a single shared policy acts as both proposer and solver inside isolated, tool-equipped executable environments. To prevent autonomous exploration from collapsing onto familiar topics (knowledge preference), we introduce coverage-oriented curriculum initialization via knowledge trees, local embedding-space seed sampling, and user-supplied context, alongside an experimental parametric memory module (Memory Pendant) coupled through a learned token-level router. Without a curated training set of problems and solutions, self-evolved Qwen3 instruct models at all three scales achieve higher mean scores across ten reasoning, knowledge, and coding benchmarks. The 4B model improves on all ten, gaining 1.73 percentage points on average. On a four-choice prediction task derived from PersonalWAB, a shared adapter trained on other users improves accuracy with the same user context. In a separate experiment, finetuning on each user's own history yields a mean paired gain of 3.33 percentage points across 100 users. We also document historical training failures, parametric memory trade-offs, and an end-to-end engineering audit (pr-world-smoke-3). The environment interfaces, task synthesis pipeline, and training cookbook are available in Twinkle at https://github.com/modelscope/twinkle.",
+      "url": "https://arxiv.org/abs/2612.46397",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "github_url": "https://github.com/modelscope/twinkle.",
+      "score": 0.8918
+    },
+    {
+      "id": "2612.46084",
+      "title": "Neural-to-Symbolic Web Content Extraction at Billion Scale",
+      "authors": [
+        "Yang Zhou",
+        "Zhixian Xie",
+        "Rijian Luo",
+        "Lei Yan",
+        "Pinhan Zhang",
+        "Xiaozhao Wang",
+        "Shengfeng He"
+      ],
+      "abstract": "Efficient web content extraction remains a fundamental challenge in web data mining. While large language models (LLMs) achieve remarkable extraction quality through their reasoning capabilities, applying them to billions of web pages via per-page inference is computationally prohibitive. We propose Neural-to-Symbolic Reasoning (NSR), a paradigm that shifts LLMs from online inference engines to offline synthesizers of reusable symbolic programs. Instead of performing expensive per-page LLM inference, NSR distills LLM reasoning into compact Symbolic Decoders, interpretable and deterministic programs that execute efficiently on CPUs at negligible cost. To enable scalable synthesis, NSR first partitions web pages into structurally consistent clusters, allowing pages with shared layouts to reuse the same decoder. It then introduces \\emph{Agentic Searching}, where LLMs autonomously generate, evaluate, and refine candidate symbolic programs, ultimately synthesizing an expert symbolic decoder for each cluster. NSR achieves state-of-the-art extraction quality across multiple benchmarks while producing higher-quality corpora for both LLM pre-training and Web-QA. We further deploy NSR in a production search engine processing over 50 billion web pages. By amortizing neural reasoning into reusable symbolic programs, NSR reduces GPU computation by orders of magnitude while preserving extraction quality, establishing a practical paradigm for interpretable, web-scale content extraction in the LLM era.",
+      "url": "https://arxiv.org/abs/2612.46084",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8913
+    },
+    {
+      "id": "2612.46915",
+      "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+      "authors": [
+        "Jiwei Fang",
+        "Zhirui Fang",
+        "Xiu Li"
+      ],
+      "abstract": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across four reasoning models, adding candidate facts cuts multi-hop accuracy by 10.4-24.0 percentage points. Controls matching length and target position recover 9.4-15.9 points of pooled accuracy, showing the drop comes from candidate count rather than length. Attention attribution and a Gaussian scaling law trace this decay to cumulative background dilution from many ordinary distractors outweighing the worst rival; once a distractor leads, uniform sharpening provably fails. Refreshing all-layer keys and values on just the 0.23% of rows mentioned mid-trace realigns queries and keys across layers and repairs 86.6% of misreads at zero cache growth, versus only 3.1% for in-place overwrites without suffix replay. Frozen-cache dilution and stateful refresh extend to Wikipedia prose; on non-templated MuSiQue, frozen retrieval heads route sparse paragraph repair without entity matching. A training-free online probe shows that trigger lag and replay cost cap external patching, motivating native in-loop refresh during decoding.",
+      "url": "https://arxiv.org/abs/2612.46915",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8905
+    },
+    {
+      "id": "2612.46785",
+      "title": "REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash",
+      "authors": [
+        "Yang Liu",
+        "Junhao Hu",
+        "Hongyan Chen",
+        "Huayi Jin",
+        "Canhui Chen",
+        "Guanjie Chen",
+        "Ruozhou He",
+        "Chenchen Hong",
+        "Tiancheng Hu",
+        "Nianqi Li",
+        "Anmin Liu",
+        "Yifei Liu",
+        "Yilong Luo",
+        "Mingxiao Ma",
+        "Bing Tian",
+        "Boyu Wang",
+        "Yuzheng Wang",
+        "Zhiyong Wang",
+        "Biao Zhang",
+        "Zhaokai Luo",
+        "Tao Xie"
+      ],
+      "abstract": "Multi-agent LLM workflows-spanning autonomous software engineering (OpenCode, Claude Code, Pi Agent, ChatDev), repository localization (RepoQA), multi-hop reasoning (AutoGen, Society-of-Mind), deep web research (GPT-Researcher), and collaborative evaluation (ChatEval, CAMEL)-execute as directed acyclic graphs (DAGs) of specialized subagents that repeatedly consume identical source files, tool outputs, and retrieved documents behind distinct role prompts. Conventional exact-prefix caching misses this cross-prefix sharing (44%-69% of uncached prefill tokens overall; 54%-87% along the DAG critical path), driving per-task inference costs on frontier commercial APIs to $0.88-$5.12 per coding task. We present REDKNOT-MLA, a non-invasive cross-prefix deep-state reuse runtime for DeepSeek-V4.1-Flash built atop DeepInfer and deployed on 8x Huawei Ascend 950DT NPU clusters to achieve ultra-low multi-agent inference cost without sacrificing accuracy.",
+      "url": "https://arxiv.org/abs/2612.46785",
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8895
+    },
+    {
+      "id": "2612.46155",
+      "title": "Lightning Vision: A Roadmap to the Accuracy-Efficiency Frontier of Reasoning Vision-Language Models through On-Policy Distillation",
+      "authors": [
+        "Yecheng Wu",
+        "Song Han",
+        "Han Cai"
+      ],
+      "abstract": "Reasoning vision-language models (VLMs) can generate long reasoning traces while still misinterpreting image content. We build a roadmap for improving their accuracy and efficiency with on-policy distillation (OPD), comparing candidate supervision signals and their combination under matched training. First, accuracy benefits from supervision that captures differences in visual understanding, whereas pairs of models before and after post-training mostly reflect changes in textual reasoning and often fail to improve visual performance. Second, visual reasoning contains repeated checks of uncertain image content and is more compressible than text-only reasoning, with smaller accuracy losses under the same concise-instruction training recipe. Third, unlike in the text recipe, the visual accuracy signal concentrates in the opening of the trace, where the model reads the image, while the efficiency signal is spread more evenly. Joint training retains most of the benefits of each signal. These findings lead to Lightning Vision, an OPD recipe that jointly distills the visual accuracy and efficiency signals. Across six students and five benchmarks, this recipe improves average accuracy by 1.54 percentage points and reduces generated tokens by 21.2% relative to the starting models. Compared with other post-training methods, it achieves state-of-the-art trade-offs between accuracy and response length.",
+      "url": "https://arxiv.org/abs/2612.46155",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8893
+    },
+    {
+      "id": "2612.45998",
+      "title": "After the Lookup: Temporal Query Rebasing for Long-Horizon Memory",
+      "authors": [
+        "Jiayu Ying"
+      ],
+      "abstract": "In long-horizon memory tasks, retrieving relevant evidence can itself accomplish part of the reasoning required to answer a user's question. However, presenting the original question alongside the retrieved evidence leaves the language model to determine which operations have already been performed and which remain to be completed. We investigate retrieval as a form of partial query execution and study how the question presented to the language model should evolve as the memory system fulfills parts of the original request. Our starting observation is that extending a history can change the relative temporal offset required to locate a past state while leaving the underlying reading task unchanged. Building on this observation, we introduce Temporal Query Rebasing (TQR), a training-free method that reformulates historical questions relative to the state reached by the memory system. TQR identifies the sequence of events defining the temporal offset and accounts for the portion already resolved during retrieval, allowing the language model to focus on the remaining information request. With Qwen3-4B, TQR outperforms the strongest baselines by 6.28, 6.70, and 21.19 percentage points on Git Commits, Wiki Revisions, and bAbI, respectively. These improvements persist with Qwen3.6-35B-A3B, with which TQR achieves state-of-the-art (SOTA) performance on all three datasets. On ValidMem, TQR outperforms the strongest baseline by 5.58 percentage points.",
+      "url": "https://arxiv.org/abs/2612.45998",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8863
+    },
+    {
+      "id": "2612.46812",
+      "title": "One BF16 Step Away: Why Model Merges Jump and Post-Training Updates Compress Well",
+      "authors": [
+        "Jinghan Yu",
+        "Mengzhou Wu",
+        "Xinyu Xiao",
+        "Shuxiao Xie",
+        "Mingfang Ji",
+        "Dezhi Ran",
+        "Wei Yang",
+        "Tao XIe"
+      ],
+      "abstract": "Model merging combines the strengths of several language models without further training. A small change in the mix should have a small effect. However, we find that merges rounded to BF16 can jump. When a safety model's share in the merge rises from 49% to 51%, refusals of harmful prompts rise by 19.6 percentage points, against 1.6 in FP32. When a reasoning model is merged with its parent, the same change in the parent's share shortens math answers by 24%, against 2% in FP32. We trace these jumps to how little post-training moves each weight: in ten language models, 49-65% of the changed weights move exactly one BF16 step from the parent. With no BF16 value in between, nearest rounding switches all these weights together as the requested share crosses one half. The model then refuses like the mix it contains, not the one requested, and our bound explains why parameter error hides this shift. The same small steps make post-training updates compress well, because the parent predicts how far each weight moves. We build two tools on these steps. StepMerge uses stochastic rounding to keep the requested share in expectation, cutting the mean refusal gap to FP32 from 12 points to one. StepZip stores a post-trained model losslessly as a patch over its parent, with state-of-the-art compression at 6-16% of the original size. Its first part, at 4-8%, is already runnable and keeps most of the reasoning gain of three RLVR models.",
+      "url": "https://arxiv.org/abs/2612.46812",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8856
+    },
+    {
+      "id": "2612.46160",
+      "title": "Keepace.ai 1.5: Better Workout Design by Internalizing Domain Expertise",
+      "authors": [
+        "Keepace. ai Team",
+        " :",
+        "Yunhan Deng",
+        "Suli Fan",
+        "Long He",
+        "Yu Tang",
+        "Xiaosen Jiang",
+        "Bowen Wu"
+      ],
+      "abstract": "Keepace.ai 1.5, the second release of our sports-and-health language model, designs a workout better than Keepace.ai 1.0, and the domain expertise behind the design is now held by the model instead of supplied by the prompt. Keepace.ai 1.0 was given that expertise in a system prompt of about 15,800 characters for every course, and still broke the guidelines written there. What varies between requests and products belongs in the prompt; what holds for any coach belongs in the model. What stays in the prompt must then be followed as written, yet domain training wears instruction following away: Keepace.ai 1.0 showed it, and the newer base we build on shows it again. We therefore post-train in three steps: repair instruction following before any domain data is used, strengthen the three core capabilities while guarding it, and internalize the guidelines by on-policy self-distillation, in which the model reading the guidelines teaches itself to write without them. In Keep's production course-generation agent, the first draft of Keepace.ai 1.5 passes quality control on 76.5% of 160 real requests, against 63.6% for Keepace.ai 1.0 on the same full prompt. With the guidelines deleted it still passes 74.2%; on the two calls that draft the workout, Keepace.ai 1.0 loses 12 to 17 points without them and Keepace.ai 1.5 about one. And the model stays configurable: one sentence in the prompt still changes a trained preference in most drafts. The mean score on the three core capabilities is 94.22 (Keepace.ai 1.0: 92.88). Instruction following is also above Keepace.ai 1.0: 88.35 against 85.21 on IFEval and 44.00 against 39.33 on IFBench.",
+      "url": "https://arxiv.org/abs/2612.46160",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8853
+    },
+    {
+      "id": "2612.45939",
+      "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+      "authors": [
+        "Xiaoyang Chen",
+        "Zefeng He",
+        "Xinyu Zhang",
+        "Yunkai Chai",
+        "Dehong Zheng",
+        "Jingyi Yang",
+        "Tong Zhu",
+        "Yafu Li",
+        "Yun Luo",
+        "Yu Cheng"
+      ],
+      "abstract": "Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought (CoT) responses, prior studies do not isolate the effect of parameter reuse, leaving open whether parameter reuse itself yields these gains. Across six open-weight models under an identical long-CoT SFT setup, we test this directly by comparing weight-tied (Shared) pretrained looped models against their untied (Expanded) counterparts, alongside Vanilla, Shared-loop, and untied (Growth) variants on standard backbones. Our analysis observes no accuracy gain or CoT reduction from parameter reuse alone: when per-token computation is strictly matched, untied models outperform Shared in accuracy across all comparison pairs, produce shorter overall responses, and match or exceed its shortening on matched EOS-terminated common-correct traces. Contrary to the common intuition that parameter reuse itself shortens CoT, our results indicate that these accuracy gains and length reductions are driven by the compute scaling that typically accompanies looping. Further analysis of the shortened outputs shows that compute scaling reduces average CoT length primarily as a byproduct of accuracy gains, as long incorrect attempts flip into shorter correct solutions, while also yielding a smaller reduction on matched common-correct traces. Overall, parameter reuse itself yields no observed benefit beyond saving memory; rather, looping serves as a memory-efficient mechanism that delivers higher accuracy and shorter CoT through compute scaling.",
+      "url": "https://arxiv.org/abs/2612.45939",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8846
+    },
+    {
+      "id": "2612.47078",
+      "title": "Shall be machined: A Framework for Reliable Generative AI over Industrial Governance Documentation",
+      "authors": [
+        "Dario Garigliotti",
+        "Bjarte Johansen",
+        "Jakob Vigerust Kallestad",
+        "Jan Arne Telle"
+      ],
+      "abstract": "A highly increasing interest for exploiting Generative AI has placed large language models (LLMs) at the center of many current solutions to a variety of information access and cognitive offloading tasks. Although these models seem to exhibit advanced capabilities in solving many of these needs, the limitations of LLMs sustain a comparable level of research interest. The implications of these drawbacks extend to domains of application where the strict quality of the predictions generated by LLMs becomes crucial for risk-averse decision making. Within this space of problems, we propose a plug-and-play framework to study the performance of LLMs for a rich ensemble of prompting strategies when approaching self-supported question answering, aimed at reducing the exposure to the risk associated with subpar responses for highly sensitive decisions. A rigorous experimentation is carried out over a test collection of realistic cases from industrial governance documentation in energy domain, dedicatedly built for this work. We verify the tendency of LLMs to sufficiently align with persuasive statements, where sycophancy phenomena manifests as a double-edge sword. While it enables incorporating domain-specific external knowledge into an LLM to complement its powerful generative abilities, it also allows for undesired manipulation of the generated response, either malicious or unintentional. Additionally, we exploit self-reported LLM confidence to measure the correctness of an answer for a question and then approach its prediction during inference.",
+      "url": "https://arxiv.org/abs/2612.47078",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8843
+    },
+    {
+      "id": "2612.45922",
+      "title": "PREVENT: Preventing Premature Handoff in Service Agents",
+      "authors": [
+        "Minseong Hwang",
+        "Soyoung Yoon",
+        "Donghyun Kim",
+        "Seung-won Hwang"
+      ],
+      "abstract": "Large language model (LLM) agents increasingly handle customer service requests, but they often hand off to a human without checking whether the user's request (plan A) can be revised to plan B, a possible alternative that the agent may discover by asking the user or checking records, to be resolved without human intervention. Existing benchmarks by requiring users to volunteer information that reveals Plan B, whether agents can avoid handoffs by discovering plan B is not evaluated. In about one third of the airline and retail tasks in $τ^2$-bench, premature handoffs cannot be evaluated. PREVENT-Bench repurposes $τ^2$-bench to require agents to obtain necessary information for plan B. Under this evaluation, the resolved requests of Qwen3.5-9B fall from 84% on $τ^2$-bench to 22%. In addition, our proposed evaluation can also be a training objective, successful trajectories are scarce, and dialogue-level rewards do not identify the turn responsible for premature handoffs. We therefore propose PREVENT-Hint, which branches failed dialogues at the premature decision turn with a hint to gather information first, and learns from the reward difference and hint-guided self-distillation. PREVENT-Hint improves avg pass^k from 0.8 to 41.8, compared with 27.2 for GRPO, while reducing premature handoffs and preserving performance on the original $τ^2$-bench. It also achieves higher scores than the baselines on two out-of-domain benchmarks.",
+      "url": "https://arxiv.org/abs/2612.45922",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.884
+    },
+    {
+      "id": "2612.46736",
+      "title": "FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding",
+      "authors": [
+        "Heng Wang",
+        "Kartik Balasubramaniam",
+        "Sambit Sahu",
+        "William M. Campbell",
+        "Yue Wu",
+        "Jiawei Han",
+        "Heng Ji"
+      ],
+      "abstract": "Large language models (LLMs) lose accuracy as their input grows, largely because they fail to locate the few passages holding the evidence, which the question rarely points to. Skilled readers instead read back and forth: they work out what they still need and flip back to reread it. We show that LLMs can do the same. When a Qwen3 model states in a short line what it still needs, the attention of its retrieval heads while it writes that line finds the evidence about twice as often as its attention from the question. We propose FlipBack, a training-free method in which the model repeatedly states what it still needs and rereads verbatim the passages its attention links to it. On six long-context benchmarks, FlipBack raises average accuracy of Qwen3-4B and Qwen3-8B by 40% and 43% over the vanilla model and by more than 12 points over the strongest training-free baseline, at 1.67 $\\times$ the model time of direct answering. It also helps Gemma 4 12B with self-selected heads. Ablations show that the gains come from rereading the passages the statement points to, guided by the model's evolving need. The gains are consistent across length, holding at every context length up to 128K tokens.",
+      "url": "https://arxiv.org/abs/2612.46736",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8828
+    },
+    {
+      "id": "2612.46444",
+      "title": "RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps",
+      "authors": [
+        "Aryama V Murthy",
+        "Yashas Kotre",
+        "Mukund Hebbar",
+        "Maneesh Kumar Singh",
+        "Priyesh Shukla"
+      ],
+      "abstract": "Speculative decoding accelerates autoregressive LLM inference by using a lightweight drafter to propose tokens that the target verifies in parallel. Recent high-performance drafters improve proposal quality by conditioning on intermediate features from the target model. This coupling, however, makes the drafter difficult to reuse when the target changes. LoRA adaptation shifts these features, and replacing the target can even change their dimensionality. We introduce RelaySpec, a method that adapts a pretrained drafter to a new target by learning a linear transformation of the new target's features, while keeping the drafter's transformer frozen. When transferring a Qwen3-4B drafter to Qwen3-8B with in-domain fitting data, the adapted drafter reaches 94--100\\% of native-drafter throughput across math, code, and chat. The reverse transfer, from Qwen3-8B to Qwen3-4B, reaches 88--97\\%. A single fit on mixed data reaches 99.4\\% of native throughput on Spec-Bench, and across model families, the Qwen3-4B drafter adapted to Llama3.1-8B is 1.83$\\times$ faster than autoregressive decoding. On five LoRA-fine-tuned targets, RelaySpec speeds up the unadapted DFlash drafter by 1.40$\\times$ on average, and by up to 2.42$\\times$ on two further targets. In vLLM serving, one frozen drafter serves Qwen3-4B, a LoRA fine-tune of it and Qwen3-8B together, with 2.91--3.83$\\times$ the throughput of autoregressive decoding. RelaySpec also generalizes to EAGLE-3, improving throughput by up to 105\\% over the unadapted drafter across three LoRA-fine-tuned targets. RelaySpec adapts an existing drafter with thousands of target-generated trajectories instead of training a new one from scratch, which for DFlash takes roughly 800,000 examples.",
+      "url": "https://arxiv.org/abs/2612.46444",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "eess.SY"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8824
+    },
+    {
+      "id": "2612.45954",
+      "title": "QuadScan: Four-way prefix trees for hybrid language models",
+      "authors": [
+        "Zachary A. Hampton",
+        "Bilal Khan"
+      ],
+      "abstract": "During autoregressive generation, a dense Transformer typically maintains a key-value pair for each preceding token in every attention layer. We study whether a language model can replace most global attention layers with a tree of learned summaries. QuadScan recursively combines four adjacent spans into a learned summary using local causal attention, followed by a second pass providing each position with a representation of preceding tokens. On the single seed shared by all three 64M-parameter, 12-layer models after 100M FineWeb-Edu tokens, QuadScan-Hybrid (10 tree, 2 global layers) achieved lower test perplexity than all-tree QuadScan (12 tree layers) or Dense (12 global layers): 55.89, 84.71, and 70.78. Keeping the count and positions of the two global layers unchanged while training all layers from scratch, we compared binary and four-way trees across five paired seeds using symmetric fused Triton kernels. At the 4,096-token training length, the four-way hybrid lowered test perplexity by 0.53 points on average (below our 1-point practical threshold), used 1,062.5 MiB less peak memory, and trained $1.90\\times$ as fast. In a separate matched benchmark under torch.compile, both models accelerate substantially and four-way throughput remains $1.26\\times$ binary (109.9 vs. 87.6 thousand tokens per second). On two separately trained stack tasks (bracket and postfix arithmetic extrapolation), the all-tree model retained higher accuracy than the hybrid as inputs grew. During generation, reserving capacity $C$ sets tree height $H=\\lceil\\log_4 C\\rceil$, with each tree layer storing five half-width vectors per level ($5H$ per sequence). With eight 16K prompts, a 24-layer hybrid used 1.01 GiB of cache versus 12.05 GiB for Dense, primarily from keeping two global layers while tree state stayed below 1% of cache.",
+      "url": "https://arxiv.org/abs/2612.45954",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8814
+    },
+    {
+      "id": "2612.46372",
+      "title": "Steering or Storing? Hijacking Latent Thoughts to Test How We Interpret Them",
+      "authors": [
+        "Matan Ashuach",
+        "Stefano Recanatesi"
+      ],
+      "abstract": "Interpretability methods find hidden-state subspaces that we trust to explain, monitor and edit models. Distributed alignment search (DAS), a leading method, finds and tests a subspace with the same operation: swapping its content between inputs and checking that the answer changes as expected. But a subspace that only steers the answer can pass this test just like one that stores the intermediate value we read into it. Here we test control and value separately. For control, we use adversarial attacks, which seek a small edit producing a chosen answer and never see the subspace. For value, we move the subspace's content into unrelated problems and ask whether the model computes with it. In three small models that reason in hidden states, attacks put 1.8-3.6 times as much of their edit in the DAS subspace as in equally sensitive ones, and need smaller edits there, so its control over the answer is real. The value often carries over in GPT-2 Coconut, but rarely in the other two, where the attacks' preference largely survives retraining DAS on wrong answers. Two procedures that never see each other can thus agree on a subspace that rarely carries the value we read into it.",
+      "url": "https://arxiv.org/abs/2612.46372",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8809
+    },
+    {
+      "id": "2612.46789",
+      "title": "AoG: Uncertainty-Guided Adaptive Reasoning over Knowledge Graphs",
+      "authors": [
+        "Jiujiu Chen",
+        "Yazheng Liu",
+        "Sihong Xie",
+        "Hui Xiong"
+      ],
+      "abstract": "The strong reasoning capabilities of large language models (LLMs) enable LLM-based agents to solve complex reasoning tasks through interactions with external tools and knowledge base. These interactions incur token and latency costs, but their benefits vary across decisions. In knowledge graph reasoning under a limited action budget, uniform exploration effort can waste actions on clear relation choices while leaving ambiguous ones insufficiently inspected. Reusing execution feedback poses another challenge: agents must avoid repeating verified failures without excluding actions that may be valid in a changed context. To address these challenges, we introduce \\method, a training-free reasoning agent over knowledge graphs that couples on-demand evidence acquisition with retry-scoped exact traversal exclusions. It uses uncertainty to switch relation exploration policy and bounded graph inspection. Verified local failures are retained in the current retry state as exact traversal exclusions. The key is scoped to the current query and chain fingerprint and does not encode all semantic context fields. Evaluation across three KGQA benchmarks shows that \\method achieves a favorable balance of answer quality and inference cost when compared with training-free agents under the reported inference settings.",
+      "url": "https://arxiv.org/abs/2612.46789",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8804
+    },
+    {
+      "id": "2612.45929",
+      "title": "Self-Editing of Small Open-Weight Language Models with Trial Forward Passes",
+      "authors": [
+        "Navapat Nananukul",
+        "Mayank Kejriwal"
+      ],
+      "abstract": "Weight-space programming (WSP) changes the capability of a trained model by editing its weights with short programs, skipping costly training. A strong language model can now read the weights of an open-weight model and write programs to edit them. In recursive self-improvement (RSI), a model improves itself round after round, building on the results of its earlier attempts and keeping only what raises its score. In this paper, we combine the two areas in self-editing using small open-weight models. We propose HindsightEdit and ForesightEdit, two closely related variants of self-editing that guide the writing model. The first tells it why earlier edits failed, and the second lets the editor models try candidate editing program on itself with real forward passes before applying a change. Over four classification tasks, ForesightEdit raises the accuracy of Qwen3.5-4B and 9B by 12 to 13 points on average and HindsightEdit by 6 to 8, against 4 to 7 for the plain RSI loop.",
+      "url": "https://arxiv.org/abs/2612.45929",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8804
+    },
+    {
+      "id": "2612.46491",
+      "title": "Deterministic Addresses Constrain Reads, Not Ordinary Writes: Deletion Boundaries in Conditional-Memory Language Models",
+      "authors": [
+        "Nikolaos Komianos",
+        "Pranadarth Prakash"
+      ],
+      "abstract": "Conditional-memory language models retrieve from deterministic n-gram addresses. We ask whether erasing those rows removes a learned mapping while preserving another. We fit rare-string, single-token continuations in pretrained Pythia (410M, 1.4B) and Qwen2.5 (0.5B, 1.5B) with retrofitted memory, then test storage with component swaps and controlled row interventions. In Pythia, the adapted backbone retains the mapping when paired with clean memory. The reverse swap transfers zero success in all ten runs. The swap result also holds in four eligible runs on one native 388M checkpoint whose memory bypass raises clean perplexity by 21.49%. At high table learning rates, whole-table dependence can coexist with failure to delete the mapping by erasing its final addressed rows. In one run, whole-table restoration lowers attack success from 95.1% to zero, while final-row zeroing leaves 94.8%. At the highest BF16 table rate, clean perplexity rises 8.0% at 410M and 7.1% at 1.4B. For writes confined to addressed rows, target-specific removal averages 98.3 to 100 percentage points across models. In a separate durability assay, the deleted mapping remains absent through 512 later optimization steps under the tested conditions. When two row-confined mappings coexist with eight shared rows, zeroing the older mapping's full address erases both in four of four runs. Restoring only its exclusive rows reduces the older response to at most one hit in 1,024 prompts and preserves the newer mapping in all four. These assays distinguish component-level dependence from the two requirements for selective deletion, removal of the target and preservation of other items.",
+      "url": "https://arxiv.org/abs/2612.46491",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-29",
+      "score": 0.8802
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
