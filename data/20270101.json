@@ -1,0 +1,374 @@
+{
+  "date": "2027-01-01",
+  "collected_at": "2027-01-01T15:13:14.705971+09:00",
+  "papers": [
+    {
+      "id": "2612.50002",
+      "title": "SCOPE: Answer-Space-Guided Information Acquisition for LLM Agents",
+      "authors": [
+        "Jinchen Guan",
+        "Kangcheng Deng"
+      ],
+      "abstract": "An agent can guess the right answer before it has enough evidence or keep asking questions after the answer is clear. Final accuracy misses both errors. We present SCOPE, a training-free framework for deciding what to ask and when to stop. A large language model (LLM) translates the task rules into executable constraints. After each reply, a solver checks which answers remain consistent with the evidence. The agent asks questions to distinguish these answers and stops when only one remains, even if some facts are unknown. We apply this approach to logical reasoning, arithmetic problems, and password identification. On Logic-Q-MT with Qwen3.5-9B, replacing an LLM's stopping decision with the solver test improves correct, evidence-supported completion by 41.3 to 61.3 percentage points across two query policies. With the solver handling stopping, switching from a language model selector to symbolic search more than halves the mean query count for each of three models on this task.",
+      "url": "https://arxiv.org/abs/2612.50002",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8944
+    },
+    {
+      "id": "2612.49951",
+      "title": "DChord: Schema-Aware Speculative Decoding for Structured Generation",
+      "authors": [
+        "Yushan Huang",
+        "Yixiao Teng",
+        "Yun Li",
+        "Lejing Zhang",
+        "Tianyu Liu",
+        "Xu Lin"
+      ],
+      "abstract": "Agents and embodied systems increasingly rely on large language models to produce structured generation for information extraction, tool invocation, and action commands. Recurring workloads are widely applied in practical scenarios, where requests from the same task share predefined field names, field order, and serialization, while the model predicts short, input-dependent field values. Recent work has explored speculative decoding to accelerate these structured generation workloads. However, these methods typically draft the complete serialized token sequence, allocating prediction positions to schema-determined structure and risking avoidable rejections on tokens that need not be predicted. We present DChord, a schema-aware speculative decoding framework with two components: PairDraft and PairCut. PairDraft predicts only field values and end markers, conditioned on the current decoding position through a decoding state encoder. A pair state machine tracks this position and injects schema-determined structure at the predicted boundaries to reconstruct the complete draft. For concurrent serving, PairCut treats schema-determined structure as certain in its verification decisions, increasing acceptance length with negligible additional target latency. We evaluate DChord on Qwen3.5-4B, Qwen3.6-35B-A3B, and Gemma4-12B across four schema-determined tasks, comparing against autoregressive decoding (AR) and four recent speculative decoding methods. At concurrency 16, DChord achieves up to 3.63x throughput speedup over AR and up to 1.63x the throughput of the strongest competing speculative method.",
+      "url": "https://arxiv.org/abs/2612.49951",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8938
+    },
+    {
+      "id": "2612.50123",
+      "title": "Teaching LLMs to Know What They Don't Know Before They Try",
+      "authors": [
+        "Chuang Zhang",
+        "Yihao Wei",
+        "Zhiming Ma",
+        "Henan Wang",
+        "Junyi Liu"
+      ],
+      "abstract": "Large language models (LLMs) frequently produce confident yet incorrect answers, particularly after reinforcement learning (RL) post-training. Existing confidence calibration methods either require costly repeated sampling or couple confidence estimation with answer generation, limiting their practical applicability. In this paper, we propose Reinforcement Learning with Confidence Calibration (RLCC), a training framework that teaches LLMs to produce well-calibrated confidence scores alongside their reasoning. Our key insight is that LLMs can learn to assess their likelihood of solving a problem before generating any solution---mirroring the human ability to form an intuitive judgment upon first reading a question. We introduce a group-level L1 confidence reward and prove it is a proper scoring rule, guaranteeing that truthful confidence reporting is optimal. Through a systematic study of confidence placement---before versus after the answer---we show that before-answer confidence achieves calibration quality competitive with after-answer confidence while enabling more efficient inference in routing and cascading scenarios. Extensive experiments across two model families (1.5B--32B parameters) and six reasoning benchmarks demonstrate that RLCC simultaneously improves reasoning ability and calibration, reducing Expected Calibration Error by up to 65% relative to base models (51% relative to standard RL baselines).",
+      "url": "https://arxiv.org/abs/2612.50123",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8932
+    },
+    {
+      "id": "2612.50090",
+      "title": "Prefill-Only Inference-Cost Attacks and Defenses in Reasoning RAG via Conflict-Induced Hesitation",
+      "authors": [
+        "Chengliang Liu",
+        "Liang-Bo Ning",
+        "Wenqi Fan",
+        "Qing Li"
+      ],
+      "abstract": "Retrieval-Augmented Generation (RAG) enables reasoning language models to answer knowledge-intensive queries, but it also introduces an inference-cost attack surface in which a single injected passage induces excessively long chains of thought. Existing stealthy cost attacks optimize passages by decoding full responses during reward evaluation, coupling training time directly to output length. We investigate whether signals of extended reasoning can instead be read from prefill activations before decoding begins. From length-matched factual-contradiction and deliberative-style contrasts on an open-weight proxy model, we extract two nearly orthogonal Conflict-Induced Hesitation (CIH) directions. Positive steering along these directions expands response length on held-out reasoning queries, and their prefill projections correlate with clean-relative output-length shifts across five unseen frontier target models without length supervision. Our attack method, Hesitation-Aware RAG Poisoning (HARP), uses this prefill signal as a surrogate reward, accelerating reward scoring by 106.6x and full reinforcement learning by 5.69x while matching a decoded-reward baseline in cost amplification and answer accuracy. Our defense, CIH-Shield, applies the same frozen directions with benign-calibrated thresholds to screen retrieved contexts in 95 ms and isolate flagged passages. It reduces excess output cost by 23%-46% under overt cost and answer-poisoning attacks, and by 5.6%-10.4% under covert RL attacks.",
+      "url": "https://arxiv.org/abs/2612.50090",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CR",
+        "cs.IR"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8921
+    },
+    {
+      "id": "2612.50506",
+      "title": "The Turandot Protocol for Self-Renewing Reasoning Benchmarks",
+      "authors": [
+        "Jens Lehmann",
+        "Sahar Vahdati"
+      ],
+      "abstract": "Fixed reasoning benchmarks can quickly saturate as language models improve, and published problems may enter the pretraining data of later models. We investigate whether increasingly capable models can generate progressively more challenging reasoning problems for their peers. In Turandot, our self-renewing protocol for evaluating reasoning in language models, participants both write and solve problems, and returning models link scores across tournaments. We designed 25 reasoning task families covering construction, planning, deduction, induction and abduction, with programs that screen proposed problems and grade solutions. Across three tournaments, we graded 111,126 attempts by 44 model configurations on 5,235 scored tasks. Across all three tournaments, solver ability correlated strongly with the difficulty of authored tasks (Spearman's rho = 0.89 to 0.92).",
+      "url": "https://arxiv.org/abs/2612.50506",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8919
+    },
+    {
+      "id": "2612.50197",
+      "title": "MAGE: Matrix-Weighted Attention Graph Energies for LLM Family Fingerprinting",
+      "authors": [
+        "Taekyun Lee",
+        "Chanyeong Jeong",
+        "Younho Jin",
+        "Hyo-Sung Ahn"
+      ],
+      "abstract": "Limited transparency in large language model (LLM) development motivates provenance analysis to distinguish independently developed models from derivatives. We introduce Matrix-weighted Attention Graph Energies (MAGE), a framework for extracting attention metrics that can be used as model fingerprints. MAGE represents self-attention as a matrix-weighted graph, with tokens as nodes and attention-weighted value-output projection matrices as edge weights. Inspired by this representation and the Laplacian quadratic energy form, we define three attention energy metrics. Each metric's layerwise profiles show high within-model Pearson correlations across the evaluated prompts. This consistency despite input-dependent attention supports their use as model fingerprints. To evaluate the utility of these profiles, we construct a model family classifier that compares the three metrics' z-score-normalized layerwise profiles using Dynamic Time Warping (DTW). With a fixed bank of 23 reference models from six families, the classifier achieves 25/30 accuracy on models outside the bank. Separately, predictions for three of four DeepSeek distilled models match their documented Qwen or Llama base lineages rather than their DeepSeek product identity. We also evaluate robustness under LoRA-based supervised fine-tuning: the fixed classifier retains correct family predictions for all 32 post-training checkpoints from 8 source models. These results suggest that MAGE captures consistent attention characteristics across prompts useful for model family identification and base-lineage analysis. Our code will be available at: https://github.com/piberius0421/mage_llm_fingerprint after acceptance.",
+      "url": "https://arxiv.org/abs/2612.50197",
+      "categories": [
+        "cs.LG"
+      ],
+      "submitted": "2026-12-31",
+      "github_url": "https://github.com/piberius0421/mage_llm_fingerprint",
+      "score": 0.8903
+    },
+    {
+      "id": "2612.49969",
+      "title": "LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study",
+      "authors": [
+        "Miao Lu",
+        "Zhiding Yu",
+        "Jose Blanchet",
+        "Oreste Villa",
+        "Yaosheng Fu"
+      ],
+      "abstract": "Long-context modeling enables large language models to process complete documents, code repositories, and extended interaction histories. However, natural text provides sparse supervision for long-range dependencies, while recent hybrid models further face additional constraints from finite memory capacity. We propose Long-context training Data synthesis via Interleaved Study (LDIS): A teacher generates question--answer (QA) pairs from growing document prefixes, which we then interleave with source text at the corresponding positions. This adds answer targets across the sequence that depend on earlier content, encouraging the recurrent layers to retain and use earlier information. We normalize document and answer losses separately to prevent document tokens from diluting answer supervision. Under matched student training token budgets, LDIS improves long-context performance across model sizes and teacher sources on two tasks: (i) adapting full attention to sliding-window attention, (ii) long context extension, while it largely maintains general capability. Ablations support interleaving and the loss design. We also demonstrate a self-improvement loop without external teacher, using a model trained on unaugmented text to supervise a new student initialized from the same base checkpoint.",
+      "url": "https://arxiv.org/abs/2612.49969",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8872
+    },
+    {
+      "id": "2612.50708",
+      "title": "Beyond First-Success Stopping: Unbiased Estimation of Pass@k Curves",
+      "authors": [
+        "Jinchen Guan",
+        "Kangcheng Deng"
+      ],
+      "abstract": "Repeated sampling can substantially improve the performance of large language models on reasoning and coding tasks. Measuring these gains through the pass@k curve can require millions of generations. Extrapolating from a fitted distribution risks bias. Stopping at the first success preserves unbiasedness but exhausts the budget for every unsolved problem. Can we stop some of these runs early without biasing any point on the curve? We introduce SeqPass, which can continue beyond the first success or stop before observing one. Our Endpoint Coverage theorem gives a sufficient condition for unbiased estimation even when some first-success times are unobservable. The guarantee holds for every problem and every k up to a prescribed horizon, regardless of the prior used to allocate attempts. We quantify how sampling after success reduces variance and derive a sharp variance lower bound for nonnegative unbiased estimates when successes are rare. We replay 25.3 million attempts from 58 public pools. Our uniform-prior policy (U4) rarely stops early on failures alone. At matched expected attempt budgets, it reduces curve RMSE by a median of 64.6% over a capped dynamic beta-binomial baseline.",
+      "url": "https://arxiv.org/abs/2612.50708",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.887
+    },
+    {
+      "id": "2612.50633",
+      "title": "EasyMem: Making Long-Term Conversational Memory Easier for Smaller Language Models",
+      "authors": [
+        "Beichen Huang",
+        "Zongxi Li",
+        "Haoran Xie"
+      ],
+      "abstract": "Existing conversational memory architectures rely heavily on strong LLMs for history rewriting, retrieval planning, and exact reasoning. This dependence creates a sharp mismatch when one smaller local model must handle both memory construction and question answering. Across ten settings spanning three open-weight families, five published memory systems underperform raw-turn retrieval in 39 of 50 comparisons, including 13 of 15 at compact 1.7B-4B scales. We introduce EasyMem, which keeps bounded semantic interpretation in the local model while shifting verbatim storage, retrieval control, and formal verification to deterministic modules. EasyMem stores all turns verbatim alongside selective human-turn anchors, fuses both views without LLM planning, and combines a one-token semantic router with deterministic temporal alignment, participant scoping, and conditional symbolic verification. Across all ten settings, EasyMem improves over raw-turn retrieval by 2.2-13.2 percentage points and leads each setting's strongest external temporal baseline by 5.3-24.8 points, reaching up to 84.6% on LoCoMo and 81.8% on LongMemEval-S. Even at compact scale, end-to-end Qwen3-4B reaches 81.3% and 74.6%, beating every evaluated 8B external baseline. Code is available at https://github.com/Beichen-Hg/EasyMem.",
+      "url": "https://arxiv.org/abs/2612.50633",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "submitted": "2026-12-31",
+      "github_url": "https://github.com/Beichen-Hg/EasyMem.",
+      "score": 0.8867
+    },
+    {
+      "id": "2612.50644",
+      "title": "What Benchmarks Measure and What They Miss: LLM Evaluation as Technical and Governance Infrastructure",
+      "authors": [
+        "Hadi Al Khansa",
+        "Chaymaa Abbas",
+        "Mariette Awad"
+      ],
+      "abstract": "As Large Language Models (LLMs) become more capable and are increasingly used in practical applications, reliable evaluation becomes more important. Benchmarks are the main method used to compare models across commonsense reasoning, knowledge, mathematics, summarization, programming, and more recent reasoning tasks. However, the results presented by benchmarks are highly dependent on the benchmarks selected and on the way the evaluations are performed.\n  In this review, we first study how LLM benchmarks evolved from standard NLP tasks to more challenging reasoning and real-world problems. We show that newer benchmarks have increased the difficulty of evaluation, but problems such as saturation, data contamination, and sensitivity to evaluation settings are still present. We then examine six major leader-boards and show that they use different benchmark sets, few-shot settings, answer extraction methods, and scoring metrics. Therefore, the standardization provided by leader-boards remains limited. We also discuss important properties that are not captured well by capability scores alone, including reliability, factuality, safety, fairness, multilingual performance, calibration, agentic behavior, and deployment outcomes. Based on these observations, we present a three-layer framework for LLM evaluation infrastructure. The first layer concerns the governance and maintenance of benchmarks, the second concerns evaluation protocols, and the third concerns how evaluation results influence model development, selection, and deployment. Finally, we present recommendations for future evaluation ecosystems, including multidimensional reporting, transparent evaluation settings, and evaluations that better match the intended deployment conditions.",
+      "url": "https://arxiv.org/abs/2612.50644",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CY"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8861
+    },
+    {
+      "id": "2612.50056",
+      "title": "Goal-Directed Language Generation with Born Machines",
+      "authors": [
+        "Sihan Wang",
+        "Di Luo"
+      ],
+      "abstract": "Controllable language generation, the ability to produce fluent text that satisfies explicit requirements, is a fundamental capability for reliable artificial intelligence. Anticipating these requirements is challenging for autoregressive language models because the space of possible future continuations grows exponentially. We introduce BornGuide, a quantum-informed framework for goal-directed language generation that exploits two complementary properties of Born machines. First, interference between complex amplitudes enriches their representational power, enabling expressive probabilistic modeling. Second, their joint-state representation supports conditioning without a prescribed order or direction of inference, allowing information about multiple future requirements to guide present decisions. We harness these properties through a unified Born-machine lookahead score for hard constraints and soft preferences, with an efficient backward tensor-contraction algorithm that is exact under the auxiliary model for compact constraint representations. At matched parameter budgets, complex Born machines achieve higher local predictive fidelity than real-valued matrix product states and hidden Markov models for GPT-2 Large and GPT-2 XL. We demonstrate BornGuide on three important tasks: text infilling, lexically constrained generation, and detoxification. Using the same auxiliary guide, BornGuide outperforms the reported state-of-the-art baselines in generation-quality and toxicity metrics across these tasks. BornGuide demonstrates a physics-for-AI approach to controllable generation, harnessing the principles of quantum physics for tractable future-aware inference without updating language-model parameters.",
+      "url": "https://arxiv.org/abs/2612.50056",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8849
+    },
+    {
+      "id": "2612.50908",
+      "title": "More Than Meets the Eye: Measuring Logical Reasoning Beyond a Single Accuracy",
+      "authors": [
+        "Xingyi Li",
+        "MarkX Qian",
+        "Yiran Wang",
+        "Junfeng Yan",
+        "Biao Wu",
+        "Yiheng Li",
+        "Jin Jiang",
+        "Wenhao Wang"
+      ],
+      "abstract": "An increasing number of large language models (LLMs) have achieved high accuracy on existing logical reasoning benchmarks, demonstrating impressive performance. However, producing the correct answer does not necessarily imply that a model can reliably identify and respond to the logical relations underlying a problem. Recent studies have highlighted the limitations of using overall accuracy as the primary measure of logical reasoning ability and have turned to examining models' reasoning behavior. In this work, we introduce ReliLogic, a behavioral reliability evaluation framework based on propositional-logic entailment questions. The framework consists of a Representation Set containing four logically equivalent forms and an Intervention Set constructed through logic-preserving and logic-altering interventions. Beyond final accuracy, ReliLogic evaluates cross-representation reliability, selective logical responsiveness, and instance-level prediction stability, providing a more comprehensive characterization of logical reasoning ability from the perspective of model behavior. We conduct a series of evaluations across 74 language-model configurations and uncover multiple failure modes that are not reflected by accuracy alone.",
+      "url": "https://arxiv.org/abs/2612.50908",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8842
+    },
+    {
+      "id": "2612.51000",
+      "title": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
+      "authors": [
+        "Haoran Luo",
+        "Yifan Zhu",
+        "Mohan Zhu",
+        "Kaiwen Xue",
+        "Fangyu Hao",
+        "Yu Feng",
+        "Luu Anh Tuan"
+      ],
+      "abstract": "Long-term memory lets a frozen large language model (LLM) agent answer from experience beyond its context window, which is increasingly omni-modal: text, images, audio and video. Agent memory has grown from flat stores to hypergraphs and from text to all modalities, yet hypergraph memories index only text, while all-modal ones stay flat or pairwise. This leaves three challenges: modality collapse in storage, the modality gap in recall, and repetition and revision in update. To address them, we propose SuperMem, an omni-native super-hypergraph memory that binds each unit's text and native media in one first-level hyperedge and nests units into second-level episode hyperedges, with no extra LLM call. Its joint cross-modal recall credits each modality only above its own per-query median and delivers whole units with raw media, while conservative consolidation merges repeats and supersedes revisions without deleting any unit. On nine text, multimodal and omni-modal benchmarks, SuperMem has the best average against 13 memory baselines on each of three frozen backbones, with a mean margin of 9.5 points over the strongest. Our software and data are publicly available at https://github.com/LHRLAB/SuperMem.",
+      "url": "https://arxiv.org/abs/2612.51000",
+      "categories": [
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "github_url": "https://github.com/LHRLAB/SuperMem.",
+      "score": 0.8841
+    },
+    {
+      "id": "2612.51117",
+      "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+      "authors": [
+        "Zixiang Xu",
+        "Yuyang Peng",
+        "Chenxiao Yu",
+        "Jiate Li",
+        "Yue Zhao"
+      ],
+      "abstract": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accuracy does not reveal. We introduce final-state sufficiency as a requirement on state tracking: once the final state is reached, the answer distribution depends on that state alone. We also introduce a controlled test using matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over the strongest other candidate answer. From its change when updates are reversed, we subtract that for a matched control, a question of the same type about a property the updates leave unchanged. When the update histories result in the complete graph on four nodes, all seven models we tested violate final-state sufficiency because their margins depend on the update order. For Qwen3-VL-8B and Gemma-4-12B, the two models analyzed in detail, accuracy is perfect under both orders in four of the eight combinations of model, question type, and input modality. In three of the four, the correct-answer margin still depends on the order. For Gemma-4-12B, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of both models, activation patching replaces the hidden state at the final prompt token with that from the other history. It transfers 80 to 96 percent of the order effect from one history to the other. Evaluations of state tracking should therefore compare the correct-answer margin across orders that reach the same state, even when accuracy is perfect.",
+      "url": "https://arxiv.org/abs/2612.51117",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8838
+    },
+    {
+      "id": "2612.51096",
+      "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "authors": [
+        "Shivesh Rane"
+      ],
+      "abstract": "Variable-loop transformers spend test-time compute vertically by repeating a recurrent layer block L times per token, rather than horizontally via longer Chain-of-Thought (CoT) traces. One might expect length-penalized reinforcement learning (RL) to push multi-loop models (L>1) to shift sequential reasoning from text into hidden loops. I test this via controlled GRPO on TML-d24-varloop-research (Thinking Machines Lab's 26.4B MoE model with 12 looped core layers), fixing base weights, prompts, LoRA layout, and seed on procedurally generated d-hop directed pointer chasing (d in {2,4,6,8,12,16}). Comparing unconstrained L=3 (R0), budget-squeezed L=1 (R1), and identically squeezed L=3 (R2), R2 uses 30-37% fewer tokens than R1 across depths (93.9 vs. 148.5 at d=12; 129.8 vs. 185.5 at unseen d=16) while holding 95.8-100% accuracy under a 320-token cap where R0 truncates (12.5% at d=12, 0% at d=16). Reducing R2 from L=3 to L=1 at test time re-expands CoT by +63.0% (93.9 to 153.1 tokens at d=12), while extrapolating to L in {5,7} holds d=12 steady and lifts unseen d=16 from 95.8% to 100.0%. Yet transcripts and dual-layer per-loop factored linear probes (400 unseen d=6 prompts; Layers 11 and 17) rule out latent multi-hop composition: squeezing boosts prompt-end decodability of start node s0 by +21 pp letter and +16 pp digit in Loop 2 vs. R0, while future hops s1...s6 stay at chance in every loop. R2 still prints every hop verbally, using extra loops for scaffolding compression (~5 vs. ~9 tokens/hop). Because R2 cuts a constant share of scaffolding while paying ~2.45x per-token decode cost (71.7 vs. 29.3 ms/tok on an A100-40GB), it runs 3.14x faster than R0 (21.12 s to 6.73 s at d=12) and leads on KV-cache footprint, yet still trails squeezed R1 in wall-clock latency (4.35 s vs. 6.73 s).",
+      "url": "https://arxiv.org/abs/2612.51096",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8837
+    },
+    {
+      "id": "2612.50663",
+      "title": "Supervise What You Certify: Stop-Harm Prediction for Early Stopping in Reasoning Models",
+      "authors": [
+        "Jie Wang",
+        "Hongxiang Peng",
+        "Longyi Liu",
+        "Gene Wen",
+        "Yuxing Han"
+      ],
+      "abstract": "Reasoning models gain accuracy by generating long chains of thought, but incur substantial inference cost and often continue reasoning after reaching a correct answer. Early stopping aims to remove redundant computation while limiting accuracy loss. Existing learned stoppers use supervision based on current-answer correctness, answer agreement, or later answer stability. These targets do not directly capture lost-correct events: stopping yields a wrong answer although full reasoning would answer correctly. The probability of this event upper-bounds the accuracy drop, yet the loss used for certification differs from these supervision targets. We call this event stop harm and introduce StopHarm to supervise it directly at each checkpoint, aligning the learning target with the policy loss at the actual stopping point. StopHarm learns a lightweight predictor from paired stopping and full-reasoning outcomes offline, and stops online when the predicted stop harm stays below a certified threshold. Independent request-level certification bounds lost-correct risk, guaranteeing an accuracy drop of at most $α$ with confidence $1-δ$ under i.i.d. sampling. We prove that even Bayes-optimal proxy predictions can discard stop-harm information that no score-only post-processing can recover. Across three reasoning models and five benchmarks, StopHarm reduces generated tokens by 25.4-38.3% with average accuracy drops of only 0.27-0.73 points and 1.71-1.77$\\times$ single-request speedups.",
+      "url": "https://arxiv.org/abs/2612.50663",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8831
+    },
+    {
+      "id": "2612.51103",
+      "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+      "authors": [
+        "Oliver Zahn"
+      ],
+      "abstract": "A deployed language model stays fixed, whereas the libraries and facts it was trained on continue to change. We ask what continued training from a store of versioned facts must contain for a model to retain prior knowledge, to learn that a fact has changed, and to apply the change. In our tests, retaining prior knowledge was the most tractable requirement. When replay covered the earlier facts, forgetting fell from 50 to 94% without replay to 4 to 18% with it, on every base we tried from 7B to a 397B mixture-of-experts model (in these runs replay repeats the phase-1 training rows verbatim). On one instrument, rows rendered from the store's current facts through unseen templates held forgetting within a pre-registered 5-point margin of kept-row replay (5.0% against 3.1%) and returned the old value on 4% of changed facts against 26% when superseded rows stayed in replay. Learning a change proved harder. For renamed APIs, omitting the old name from replay did not teach the new one, so it took a stated correction. The model learned whatever pairing was written (deliberately wrong ones included) in the direction written. Trained models ranked the new call first far more often than they wrote it, so applying the change proved harder still. Of the interventions tested, only procedural code examples raised the executable pass rate, which stayed at 7 to 17% on synthesis tasks. Reading the store at question time matched or exceeded the trained weights on a 31-night stream of Wikidata edits, and a shared store carried two simulated contributors' repairs to tasks that needed both. A trained adapter did better on other contributors' single facts (95.1% against 86.9%) and on supersession probes when the store served only current rows (17 against 8 of 35). The update experiments use Llama-3.1-8B and Qwen2.5-7B at 4 bits with LoRA, pre-registered protocols and a deterministic scorer.",
+      "url": "https://arxiv.org/abs/2612.51103",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8824
+    },
+    {
+      "id": "2612.49973",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "authors": [
+        "Cai Xu",
+        "Zheyuan Yang",
+        "Yilun Zhao"
+      ],
+      "abstract": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+      "url": "https://arxiv.org/abs/2612.49973",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.882
+    },
+    {
+      "id": "2612.50731",
+      "title": "PURGE: Extreme MoE Pruning via Joint Reconstruction with Functional Token Weighting",
+      "authors": [
+        "Ruslan Berdichevsky",
+        "Oded Ovadia",
+        "Elad Ben-Zaken",
+        "Roei Zigelman"
+      ],
+      "abstract": "Leading language models increasingly use sparse mixture-of-experts (MoE) architectures, which can shift the bottleneck from computation to memory, and expert pruning can relieve it at a potential cost to accuracy or generalization. We introduce PURGE, a reconstruction-driven method for joint expert selection that accounts for native rerouting and gate renormalization. For each layer, PURGE solves a convex relaxation of a streaming quadratic surrogate that is exact for single and paired deletions and needs only two additional expert evaluations per token, then refines the selection with greedy swaps under native rerouting. The reconstruction objective supports functional token weighting, allowing each token's contribution to depend on its role in the response. Guided by our empirical observations, we exploit this flexibility to balance reconstruction across reasoning and answer tokens and to emphasize reasoning-transition positions. Under extreme pruning, PURGE outperforms the evaluated baselines in mean task retention without retraining.",
+      "url": "https://arxiv.org/abs/2612.50731",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8817
+    },
+    {
+      "id": "2612.50727",
+      "title": "Predicting Answer Changes after Context Edits in Mamba and Transformer",
+      "authors": [
+        "Md Najmus Swaqeeb",
+        "Ibne Farabi Shihab",
+        "Abu Sa-Adat Mohamed Moon-Im Al Ahsan",
+        "Raiyan Ahmed",
+        "Sanjeda Akter"
+      ],
+      "abstract": "When will a context edit change a language model's answer, and which edits should an auditor with limited time test first? We study both questions on Mamba models and Transformers, using two signals from the original prompt: the margin, or score gap between competing answers, and its derivative, which estimates how an edit moves that gap. On new fact swaps, the derivative calls 195 and 190 of 216 outcomes correctly at two Mamba-1 checkpoints, against 147 and 167 when it leaves out the competing answer. On LAMBADA the margin alone, which needs no gradient, finds more changed answers than uniform selection on all four models. Ordering questions and ordering edits behave differently. On ARC-Challenge, at least one edit makes Qwen2.5-7B's correct answer wrong on 47 questions. Ordering questions by predicted risk places 31 of them in the first 100, against 12.12 on average in random order. Ordering the edits often finds more failures at the first edit tried. But under our one deadline rule it is not shown to confirm more than a fixed, unranked order: every paired interval includes zero. An edit ranker should be judged against that order, on the same clock.",
+      "url": "https://arxiv.org/abs/2612.50727",
+      "categories": [
+        "cs.CL"
+      ],
+      "submitted": "2026-12-31",
+      "score": 0.8807
+    }
+  ],
+  "meta": {
+    "total": 20,
+    "model": "allenai/specter2_base",
+    "source": "fetch_daily",
+    "n_candidates": 300,
+    "n_ratings": 47,
+    "alpha": 0.94,
+    "n_topics": 0,
+    "n_topic_slots": 0
+  }
+}
